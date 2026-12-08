@@ -4,6 +4,375 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#fff7df">
+  <meta name="description" content="เรียนประโยคภาษาจีนที่ใช้บ่อยเวลาเดินทาง สำหรับเด็กและทุกคน">
+  <link rel="manifest" href="./manifest.json">
+  <title>จีนเที่ยวเพลิน 🐼</title>
+  <style>
+    :root {
+      --ink: #25304a;
+      --muted: #69738b;
+      --paper: #fffdf7;
+      --yellow: #ffd45c;
+      --pink: #ff8292;
+      --blue: #78c9e8;
+      --green: #85d6ae;
+      --shadow: 0 8px 24px #36415a14;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(160deg, #fff6d8, #fff9f5 48%, #eaf8ff);
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1100px, 100% - 28px); margin: auto; }
+    header {
+      padding: 26px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mascot {
+      width: 58px; height: 58px; display: grid; place-items: center;
+      background: var(--yellow); border-radius: 20px; font-size: 34px;
+      transform: rotate(-5deg);
+    }
+    h1 { margin: 0; font-size: clamp(23px, 5vw, 34px); }
+    .subtitle { color: var(--muted); margin-top: 3px; }
+    .pill {
+      border: 0; border-radius: 999px; padding: 10px 15px;
+      background: white; box-shadow: var(--shadow); color: var(--ink);
+      font-weight: 700;
+    }
+    .hero {
+      background: #fff; border-radius: 26px; padding: 20px;
+      box-shadow: var(--shadow); display: grid;
+      grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+    }
+    .hero h2 { margin: 0 0 5px; }
+    .hero p { color: var(--muted); margin: 0; }
+    .hero-art { font-size: 46px; }
+    .controls {
+      display: grid; grid-template-columns: 1fr 220px; gap: 10px;
+      margin: 18px 0 12px;
+    }
+    input, select {
+      width: 100%; padding: 13px 15px; border: 2px solid #edf0f5;
+      border-radius: 15px; background: white; color: var(--ink); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin: 10px 2px 14px; color: var(--muted);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px; padding-bottom: 34px;
+    }
+    .card {
+      background: white; border-radius: 20px; padding: 16px;
+      box-shadow: var(--shadow); border: 2px solid transparent;
+      transition: transform .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; }
+    .category {
+      display: inline-block; background: #eff9ff; color: #377b9b;
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+    }
+    .favorite {
+      border: 0; background: transparent; font-size: 21px; padding: 0 3px;
+    }
+    .chinese {
+      font-size: clamp(23px, 4vw, 30px); font-weight: 800;
+      line-height: 1.35; margin: 13px 0 4px;
+    }
+    .reading { color: #a05eab; font-weight: 700; }
+    .translation { margin-top: 8px; color: var(--muted); }
+    .speak {
+      margin-top: 13px; border: 0; border-radius: 12px; padding: 9px 12px;
+      background: #fff0b9; color: var(--ink); font-weight: 800;
+    }
+    .speak:active { transform: scale(.97); }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 35px;
+      background: white; border-radius: 20px; color: var(--muted);
+    }
+    footer { color: var(--muted); text-align: center; padding: 0 0 28px; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 20px, 520px); }
+      header { padding-top: 16px; }
+      .hero { padding: 16px; }
+      .controls { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 14px; }
+      .subtitle { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mascot" aria-hidden="true">🐼</div>
+        <div>
+          <h1>จีนเที่ยวเพลิน</h1>
+          <div class="subtitle">ประโยคจีนจำเป็น เที่ยวได้มั่นใจ ✨</div>
+        </div>
+      </div>
+      <button class="pill" id="installBtn" hidden>ติดตั้งแอป</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>พร้อมออกไปผจญภัยหรือยัง? 🧳</h2>
+        <p>เลือกหมวด ค้นหาประโยค หรือแตะปุ่มลำโพงเพื่อฟังเสียงภาษาจีน</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">🗺️✈️</div>
+    </section>
+
+    <section class="controls" aria-label="ค้นหาและเลือกหมวด">
+      <input id="search" type="search" placeholder="🔎 ค้นหาประโยค เช่น ห้องน้ำ, ราคา, โรงแรม">
+      <select id="category" aria-label="เลือกหมวด"></select>
+    </section>
+
+    <div class="meta">
+      <span id="resultCount">กำลังโหลด…</span>
+      <button class="pill" id="favoritesOnly">♡ ประโยคโปรด</button>
+    </div>
+
+    <section class="grid" id="phraseList" aria-live="polite"></section>
+    <footer>คำอ่านภาษาไทยเป็นเสียงประมาณ • เสียงอ่านต้องรองรับภาษาจีนในอุปกรณ์ของคุณ</footer>
+  </main>
+
+<script>
+  const phrases = [
+    // คำทักทายและสื่อสารเบื้องต้น
+    {category:"คำทักทาย", zh:"你好，很高兴认识你。", reading:"หนี่ ห่าว, เหิ่น เกา ซิ่ง เริ่น ซื่อ หนี่", th:"สวัสดี ยินดีที่ได้รู้จัก"},
+    {category:"คำทักทาย", zh:"请问，你会说英语吗？", reading:"ฉิ่ง เวิ่น, หนี่ ฮุ่ย ซัว อิง อวี่ มา", th:"ขอถามหน่อย คุณพูดภาษาอังกฤษได้ไหม"},
+    {category:"คำทักทาย", zh:"我不会说中文。", reading:"หว่อ ปู๋ ฮุ่ย ซัว จง เหวิน", th:"ฉันพูดภาษาจีนไม่ได้"},
+    {category:"คำทักทาย", zh:"请你说慢一点，好吗？", reading:"ฉิ่ง หนี่ ซัว ม่าน อี้ เตี่ยน, ห่าว มา", th:"ช่วยพูดช้าลงหน่อยได้ไหม"},
+    {category:"คำทักทาย", zh:"请再说一遍，我没听清楚。", reading:"ฉิ่ง ไจ้ ซัว อี้ เปี้ยน, หว่อ เหมย ทิง ชิง ฉู่", th:"ช่วยพูดอีกครั้งได้ไหม ฉันฟังไม่ชัด"},
+    {category:"คำทักทาย", zh:"请把这个写下来给我看。", reading:"ฉิ่ง ป่า เจ้อ เก้อ เสี่ย เซี่ย ไหล เก่ย หว่อ คั่น", th:"ช่วยเขียนสิ่งนี้ให้ฉันดูหน่อย"},
+    {category:"คำทักทาย", zh:"这个用中文怎么说？", reading:"เจ้อ เก้อ ย่ง จง เหวิน เจิ่น เมอ ซัว", th:"สิ่งนี้พูดเป็นภาษาจีนว่าอย่างไร"},
+    {category:"คำทักทาย", zh:"谢谢你的帮助。", reading:"เซี่ย เซี่ย หนี่ เตอะ ปัง จู้", th:"ขอบคุณที่ช่วยเหลือ"},
+    {category:"คำทักทาย", zh:"不好意思，我想问你一件事。", reading:"ปู้ ห่าว อี้ ซือ, หว่อ เสี่ยง เวิ่น หนี่ อี๋ เจี้ยน ซื่อ", th:"ขอโทษนะ ฉันอยากถามคุณสักเรื่อง"},
+    {category:"คำทักทาย", zh:"很抱歉给你添麻烦了。", reading:"เหิ่น เป้า เชี่ยน เก่ย หนี่ เทียน หมาฝาน เลอ", th:"ขอโทษที่ทำให้คุณลำบาก"},
+
+    // สนามบิน
+    {category:"สนามบิน", zh:"请问，国际航班的值机柜台在哪里？", reading:"ฉิ่ง เวิ่น, กั๋ว จี้ หาง ปาน เตอะ จื๋อ จี กุ้ย ไถ ไจ้ หน่า หลี่", th:"ขอถามหน่อย เคาน์เตอร์เช็กอินเที่ยวบินระหว่างประเทศอยู่ที่ไหน"},
+    {category:"สนามบิน", zh:"这是我的护照和机票。", reading:"เจ้อ ซื่อ หว่อ เตอะ ฮู่ เจ้า เหอ จี เพี่ยว", th:"นี่คือหนังสือเดินทางและตั๋วเครื่องบินของฉัน"},
+    {category:"สนามบิน", zh:"我的航班什么时候开始登机？", reading:"หว่อ เตอะ หาง ปาน เสิน เมอ สือ โฮ่ว ไค สื่อ เติง จี", th:"เที่ยวบินของฉันเริ่มขึ้นเครื่องเมื่อไร"},
+    {category:"สนามบิน", zh:"请问，登机口改了吗？", reading:"ฉิ่ง เวิ่น, เติง จี โข่ว ก่าย เลอ มา", th:"ขอถามหน่อย ประตูขึ้นเครื่องเปลี่ยนหรือยัง"},
+    {category:"สนามบิน", zh:"我的航班晚点了多长时间？", reading:"หว่อ เตอะ หาง ปาน หว่าน เตี่ยน เลอ ตัว ฉาง สือ เจียน", th:"เที่ยวบินของฉันล่าช้าไปนานเท่าไร"},
+    {category:"สนามบิน", zh:"我需要托运行李。", reading:"หว่อ ซวี เย่า ทัว ยวิ่น สิง หลี่", th:"ฉันต้องโหลดสัมภาระใต้เครื่อง"},
+    {category:"สนามบิน", zh:"这个行李可以带上飞机吗？", reading:"เจ้อ เก้อ สิง หลี่ เขอ อี่ ไต้ ซ่าง เฟย จี มา", th:"สัมภาระชิ้นนี้นำขึ้นเครื่องได้ไหม"},
+    {category:"สนามบิน", zh:"我的行李没有到，请帮我查一下。", reading:"หว่อ เตอะ สิง หลี่ เหมย โหย่ว เต้า, ฉิ่ง ปัง หว่อ ฉา อี๋ เซี่ย", th:"สัมภาระของฉันยังมาไม่ถึง ช่วยตรวจสอบให้หน่อย"},
+    {category:"สนามบิน", zh:"请问，出境检查在哪里？", reading:"ฉิ่ง เวิ่น, ชู จิ้ง เจี่ยน ฉา ไจ้ หน่า หลี่", th:"ขอถามหน่อย จุดตรวจคนออกนอกประเทศอยู่ที่ไหน"},
+    {category:"สนามบิน", zh:"我在哪里可以换钱？", reading:"หว่อ ไจ้ หน่า หลี่ เขอ อี่ ฮ่วน เฉียน", th:"ฉันแลกเงินได้ที่ไหน"},
+
+    // การเดินทางและขนส่ง
+    {category:"เดินทาง", zh:"请带我去这个地址。", reading:"ฉิ่ง ไต้ หว่อ ชวี่ เจ้อ เก้อ ตี้ จื่อ", th:"กรุณาพาฉันไปที่อยู่นี้"},
+    {category:"เดินทาง", zh:"从这里到市中心要多长时间？", reading:"ฉง เจ้อ หลี่ เต้า ซื่อ จง ซิน เย่า ตัว ฉาง สือ เจียน", th:"จากที่นี่ไปใจกลางเมืองใช้เวลานานเท่าไร"},
+    {category:"เดินทาง", zh:"去火车站怎么走？", reading:"ชวี่ หั่ว เชอ จ้าน เจิ่น เมอ โจ่ว", th:"ไปสถานีรถไฟอย่างไร"},
+    {category:"เดินทาง", zh:"最近的地铁站在哪里？", reading:"จุ้ย จิ้น เตอะ ตี้ เถี่ย จ้าน ไจ้ หน่า หลี่", th:"สถานีรถไฟใต้ดินที่ใกล้ที่สุดอยู่ที่ไหน"},
+    {category:"เดินทาง", zh:"这辆车去机场吗？", reading:"เจ้อ เหลี่ยง เชอ ชวี่ จี ฉ่าง มา", th:"รถคันนี้ไปสนามบินไหม"},
+    {category:"เดินทาง", zh:"请告诉我在哪里下车。", reading:"ฉิ่ง เก้า ซู่ หว่อ ไจ้ หน่า หลี่ เซี่ย เชอ", th:"ช่วยบอกฉันหน่อยว่าต้องลงที่ไหน"},
+    {category:"เดินทาง", zh:"我想买一张去北京的火车票。", reading:"หว่อ เสี่ยง หม่าย อี้ จาง ชวี่ เป่ย จิง เตอะ หั่ว เชอ เพี่ยว", th:"ฉันอยากซื้อตั๋วรถไฟไปปักกิ่งหนึ่งใบ"},
+    {category:"เดินทาง", zh:"这趟车几点出发？", reading:"เจ้อ ถ่าง เชอ จี่ เตี่ยน ชู ฟา", th:"รถเที่ยวนี้ออกกี่โมง"},
+    {category:"เดินทาง", zh:"请在前面的路口停车。", reading:"ฉิ่ง ไจ้ เฉียน เมี่ยน เตอะ ลู่ โข่ว ถิง เชอ", th:"กรุณาจอดที่สี่แยกข้างหน้า"},
+    {category:"เดินทาง", zh:"请打开导航带我去这里。", reading:"ฉิ่ง ต่า ไค เต่า หาง ไต้ หว่อ ชวี่ เจ้อ หลี่", th:"กรุณาเปิดระบบนำทางแล้วพาฉันไปที่นี่"},
+
+    // โรงแรมและที่พัก
+    {category:"โรงแรม", zh:"我有预订，名字是这个。", reading:"หว่อ โหย่ว อวี้ ติ้ง, หมิง จื่อ ซื่อ เจ้อ เก้อ", th:"ฉันจองไว้แล้ว ชื่อนี้"},
+    {category:"โรงแรม", zh:"请问，现在可以办理入住吗？", reading:"ฉิ่ง เวิ่น, เซี่ยน ไจ้ เขอ อี่ ป้าน หลี่ รู่ จู้ มา", th:"ขอถามหน่อย ตอนนี้เช็กอินได้ไหม"},
+    {category:"โรงแรม", zh:"请给我一间安静的房间。", reading:"ฉิ่ง เก่ย หว่อ อี้ เจียน อัน จิ้ง เตอะ ฝาง เจียน", th:"ขอห้องพักที่เงียบหน่อย"},
+    {category:"โรงแรม", zh:"房间里没有热水，请派人来检查。", reading:"ฝาง เจียน หลี่ เหมย โหย่ว เร่อ สุ่ย, ฉิ่ง ไพ่ เหริน ไหล เจี่ยน ฉา", th:"ในห้องไม่มีน้ำร้อน กรุณาส่งคนมาตรวจสอบ"},
+    {category:"โรงแรม", zh:"无线网络的密码是什么？", reading:"อู๋ เสี่ยน หว่าง ลั่ว เตอะ มี่ หม่า ซื่อ เสิน เมอ", th:"รหัสผ่าน Wi-Fi คืออะไร"},
+    {category:"โรงแรม", zh:"早餐几点开始，在哪里吃？", reading:"จ่าว ชาน จี่ เตี่ยน ไค สื่อ, ไจ้ หน่า หลี่ ชือ", th:"อาหารเช้าเริ่มกี่โมง และรับประทานที่ไหน"},
+    {category:"โรงแรม", zh:"我想再住一个晚上。", reading:"หว่อ เสี่ยง ไจ้ จู้ อี๋ เก้อ หว่าน ซ่าง", th:"ฉันอยากพักต่ออีกหนึ่งคืน"},
+    {category:"โรงแรม", zh:"请帮我叫一辆出租车。", reading:"ฉิ่ง ปัง หว่อ เจี้ยว อี้ เหลี่ยง ชู จู เชอ", th:"ช่วยเรียกรถแท็กซี่ให้ฉันหน่อย"},
+    {category:"โรงแรม", zh:"我可以把行李寄存在这里吗？", reading:"หว่อ เขอ อี่ ป่า สิง หลี่ จี้ ฉุน ไจ้ เจ้อ หลี่ มา", th:"ฉันฝากสัมภาระไว้ที่นี่ได้ไหม"},
+    {category:"โรงแรม", zh:"我想现在退房，这是房卡。", reading:"หว่อ เสี่ยง เซี่ยน ไจ้ ทุ่ย ฝาง, เจ้อ ซื่อ ฝาง ข่า", th:"ฉันต้องการเช็กเอาต์ตอนนี้ นี่คือคีย์การ์ด"},
+
+    // ร้านอาหารและเครื่องดื่ม
+    {category:"ร้านอาหาร", zh:"请给我一份菜单。", reading:"ฉิ่ง เก่ย หว่อ อี้ เฟิ่น ไช่ ตาน", th:"ขอเมนูหนึ่งชุด"},
+    {category:"ร้านอาหาร", zh:"你们有什么推荐的菜？", reading:"หนี่ เมิน โหย่ว เสิน เมอ ทุย เจี้ยน เตอะ ไช่", th:"มีเมนูอะไรแนะนำบ้าง"},
+    {category:"ร้านอาหาร", zh:"这个菜里面有什么？", reading:"เจ้อ เก้อ ไช่ หลี่ เมี่ยน โหย่ว เสิน เมอ", th:"อาหารจานนี้มีอะไรบ้าง"},
+    {category:"ร้านอาหาร", zh:"我不吃辣，请不要放辣椒。", reading:"หว่อ ปู้ ชือ ล่า, ฉิ่ง ปู๋ เย่า ฟ่าง ล่า เจียว", th:"ฉันไม่กินเผ็ด กรุณาอย่าใส่พริก"},
+    {category:"ร้านอาหาร", zh:"我对花生过敏，这道菜里有花生吗？", reading:"หว่อ ตุ้ย ฮวา เซิง กั้ว หมิ่น, เจ้อ เต้า ไช่ หลี่ โหย่ว ฮวา เซิง มา", th:"ฉันแพ้ถั่วลิสง อาหารจานนี้มีถั่วลิสงไหม"},
+    {category:"ร้านอาหาร", zh:"请给我一杯温水。", reading:"ฉิ่ง เก่ย หว่อ อี้ เปย เวิน สุ่ย", th:"ขอน้ำอุ่นหนึ่งแก้ว"},
+    {category:"ร้านอาหาร", zh:"我想要一份不含肉的菜。", reading:"หว่อ เสี่ยง เย่า อี้ เฟิ่น ปู้ หาน โร่ว เตอะ ไช่", th:"ฉันอยากได้อาหารที่ไม่มีเนื้อสัตว์หนึ่งจาน"},
+    {category:"ร้านอาหาร", zh:"可以把这道菜打包吗？", reading:"เขอ อี่ ป่า เจ้อ เต้า ไช่ ต่า เปา มา", th:"อาหารจานนี้ห่อกลับได้ไหม"},
+    {category:"ร้านอาหาร", zh:"请再给我们一双筷子。", reading:"ฉิ่ง ไจ้ เก่ย หว่อ เมิน อี้ ซวง ไคว่ จึ", th:"ขอตะเกียบเพิ่มอีกหนึ่งคู่"},
+    {category:"ร้านอาหาร", zh:"请结账，我们用现金付款。", reading:"ฉิ่ง เจี๋ย จ้าง, หว่อ เมิน ย่ง เซี่ยน จิน ฟู่ ขว่าน", th:"คิดเงินด้วย พวกเราจ่ายเงินสด"},
+
+    // ซื้อของและจ่ายเงิน
+    {category:"ซื้อของ", zh:"请问，这个多少钱？", reading:"ฉิ่ง เวิ่น, เจ้อ เก้อ ตัว เส่า เฉียน", th:"ขอถามหน่อย อันนี้ราคาเท่าไร"},
+    {category:"ซื้อของ", zh:"这个价格可以便宜一点吗？", reading:"เจ้อ เก้อ เจี้ย เก๋อ เขอ อี่ เพียน อี เตี่ยน มา", th:"ราคานี้ลดลงอีกหน่อยได้ไหม"},
+    {category:"ซื้อของ", zh:"我可以试穿一下这件衣服吗？", reading:"หว่อ เขอ อี่ ซื่อ ชวน อี๋ เซี่ย เจ้อ เจี้ยน อี ฝู มา", th:"ฉันลองเสื้อผ้าชิ้นนี้ได้ไหม"},
+    {category:"ซื้อของ", zh:"请问，试衣间在哪里？", reading:"ฉิ่ง เวิ่น, ซื่อ อี เจียน ไจ้ หน่า หลี่", th:"ขอถามหน่อย ห้องลองเสื้ออยู่ที่ไหน"},
+    {category:"ซื้อของ", zh:"有小一点的尺寸吗？", reading:"โหย่ว เสี่ยว อี้ เตี่ยน เตอะ ฉื่อ ชุ่น มา", th:"มีขนาดเล็กกว่านี้ไหม"},
+    {category:"ซื้อของ", zh:"我只买这一件，谢谢。", reading:"หว่อ จื่อ หม่าย เจ้อ อี้ เจี้ยน, เซี่ย เซี่ย", th:"ฉันซื้อแค่ชิ้นนี้ ขอบคุณ"},
+    {category:"ซื้อของ", zh:"可以用信用卡付款吗？", reading:"เขอ อี่ ย่ง ซิ่น ย่ง ข่า ฟู่ ขว่าน มา", th:"จ่ายด้วยบัตรเครดิตได้ไหม"},
+    {category:"ซื้อของ", zh:"请给我一张收据。", reading:"ฉิ่ง เก่ย หว่อ อี้ จาง โส่ว จวี้", th:"ขอใบเสร็จหนึ่งใบ"},
+    {category:"ซื้อของ", zh:"请问，这里可以退税吗？", reading:"ฉิ่ง เวิ่น, เจ้อ หลี่ เขอ อี่ ทุ่ย สุ่ย มา", th:"ขอถามหน่อย ที่นี่ขอคืนภาษีได้ไหม"},
+    {category:"ซื้อของ", zh:"我想买一个适合送人的礼物。", reading:"หว่อ เสี่ยง หม่าย อี๋ เก้อ ซื่อ เหอ ซ่ง เหริน เตอะ หลี่ อู้", th:"ฉันอยากซื้อของขวัญที่เหมาะสำหรับให้คนอื่น"},
+
+    // ท่องเที่ยวและถามทาง
+    {category:"ท่องเที่ยว", zh:"请问，这附近有什么好玩的地方？", reading:"ฉิ่ง เวิ่น, เจ้อ ฟู่ จิ้น โหย่ว เสิน เมอ ห่าว หวาน เตอะ ตี้ ฟาง", th:"ขอถามหน่อย แถวนี้มีที่เที่ยวสนุก ๆ ที่ไหนบ้าง"},
+    {category:"ท่องเที่ยว", zh:"去这个景点需要买票吗？", reading:"ชวี่ เจ้อ เก้อ จิ่ง เตี่ยน ซวี เย่า หม่าย เพี่ยว มา", th:"ไปสถานที่ท่องเที่ยวนี้ต้องซื้อตั๋วไหม"},
+    {category:"ท่องเที่ยว", zh:"博物馆几点关门？", reading:"ป๋อ อู้ ก่วน จี่ เตี่ยน กวาน เหมิน", th:"พิพิธภัณฑ์ปิดกี่โมง"},
+    {category:"ท่องเที่ยว", zh:"请问，入口在哪里？", reading:"ฉิ่ง เวิ่น, รู่ โข่ว ไจ้ หน่า หลี่", th:"ขอถามหน่อย ทางเข้าอยู่ที่ไหน"},
+    {category:"ท่องเที่ยว", zh:"可以在这里拍照吗？", reading:"เขอ อี่ ไจ้ เจ้อ หลี่ ไพ pāi จ้าว มา", th:"ถ่ายรูปที่นี่ได้ไหม"},
+    {category:"ท่องเที่ยว", zh:"请帮我和这座建筑拍一张照片。", reading:"ฉิ่ง ปัง หว่อ เหอ เจ้อ จั้ว เจี้ยน จู้ ไพ pāi อี้ จาง จ้าว เพี่ยน", th:"ช่วยถ่ายรูปฉันกับอาคารนี้ให้หน่อย"},
+    {category:"ท่องเที่ยว", zh:"从这里走到海边要多久？", reading:"ฉง เจ้อ หลี่ โจ่ว เต้า ไห่ เปียน เย่า ตัว จิ่ว", th:"เดินจากที่นี่ไปชายหาดใช้เวลานานเท่าไร"},
+    {category:"ท่องเที่ยว", zh:"请问，附近有旅游信息中心吗？", reading:"ฉิ่ง เวิ่น, ฟู่ จิ้น โหย่ว ลวี่ โหยว ซิ่น ซี จง ซิน มา", th:"ขอถามหน่อย แถวนี้มีศูนย์ข้อมูลท่องเที่ยวไหม"},
+    {category:"ท่องเที่ยว", zh:"我想参加今天下午的旅行团。", reading:"หว่อ เสี่ยง ชาน เจีย จิน เทียน เซี่ย อู่ เตอะ ลวี่ สิง ถวน", th:"ฉันอยากเข้าร่วมทัวร์ช่วงบ่ายวันนี้"},
+    {category:"ท่องเที่ยว", zh:"请告诉我回酒店的路怎么走。", reading:"ฉิ่ง เก้า ซู่ หว่อ หุย จิ่ว เตี้ยน เตอะ ลู่ เจิ่น เมอ โจ่ว", th:"ช่วยบอกทางกลับโรงแรมให้หน่อย"},
+
+    // ติดต่อสื่อสารและอินเทอร์เน็ต
+    {category:"สื่อสาร", zh:"请问，这里有免费的无线网络吗？", reading:"ฉิ่ง เวิ่น, เจ้อ หลี่ โหย่ว เหมี่ยน เฟ่ย เตอะ อู๋ เสี่ยน หว่าง ลั่ว มา", th:"ขอถามหน่อย ที่นี่มี Wi-Fi ฟรีไหม"},
+    {category:"สื่อสาร", zh:"我可以借用一下你的手机吗？", reading:"หว่อ เขอ อี่ เจี้ย ย่ง อี๋ เซี่ย หนี่ เตอะ โส่ว จี มา", th:"ฉันขอยืมโทรศัพท์มือถือของคุณสักครู่ได้ไหม"},
+    {category:"สื่อสาร", zh:"请帮我连接无线网络。", reading:"ฉิ่ง ปัง หว่อ เหลียน เจีย อู๋ เสี่ยน หว่าง ลั่ว", th:"ช่วยเชื่อมต่อ Wi-Fi ให้ฉันหน่อย"},
+    {category:"สื่อสาร", zh:"我的手机没有信号。", reading:"หว่อ เตอะ โส่ว จี เหมย โหย่ว ซิ่น ห้าว", th:"โทรศัพท์ของฉันไม่มีสัญญาณ"},
+    {category:"สื่อสาร", zh:"请问，哪里可以给手机充电？", reading:"ฉิ่ง เวิ่น, หน่า หลี่ เขอ อี่ เก่ย โส่ว จี ชง เตี้ยน", th:"ขอถามหน่อย ที่ไหนชาร์จโทรศัพท์ได้"},
+    {category:"สื่อสาร", zh:"我想给家里打个电话。", reading:"หว่อ เสี่ยง เก่ย เจีย หลี่ ต่า เก้อ เตี้ยน ฮว่า", th:"ฉันอยากโทรศัพท์กลับบ้าน"},
+    {category:"สื่อสาร", zh:"请把这个地址发到我的手机上。", reading:"ฉิ่ง ป่า เจ้อ เก้อ ตี้ จื่อ ฟา เต้า หว่อ เตอะ โส่ว จี ซ่าง", th:"ช่วยส่งที่อยู่นี้ไปที่โทรศัพท์ของฉัน"},
+    {category:"สื่อสาร", zh:"这里的网络速度很慢。", reading:"เจ้อ หลี่ เตอะ หว่าง ลั่ว ซู่ ตู้ เหิ่น ม่าน", th:"อินเทอร์เน็ตที่นี่ช้ามาก"},
+    {category:"สื่อสาร", zh:"你可以帮我翻译这句话吗？", reading:"หนี่ เขอ อี่ ปัง หว่อ ฟาน อี้ เจ้อ จวี้ ฮว่า มา", th:"คุณช่วยแปลประโยคนี้ให้ฉันได้ไหม"},
+    {category:"สื่อสาร", zh:"请给我看一下地图。", reading:"ฉิ่ง เก่ย หว่อ คั่น อี๋ เซี่ย ตี้ ถู", th:"ขอดูแผนที่หน่อย"},
+
+    // สุขภาพและร้านขายยา
+    {category:"สุขภาพ", zh:"我觉得不舒服，想找医生。", reading:"หว่อ เจวี๋ย เตอะ ปู้ ซู ฝู, เสี่ยง เจ่า อี เซิง", th:"ฉันรู้สึกไม่สบาย อยากพบแพทย์"},
+    {category:"สุขภาพ", zh:"请问，附近有医院吗？", reading:"ฉิ่ง เวิ่น, ฟู่ จิ้น โหย่ว อี เยวี่ยน มา", th:"ขอถามหน่อย แถวนี้มีโรงพยาบาลไหม"},
+    {category:"สุขภาพ", zh:"我头疼，而且有点发烧。", reading:"หว่อ โถว เถิง, เอ๋อร์ เฉี่ย โหย่ว เตี่ยน ฟา เซา", th:"ฉันปวดหัวและมีไข้นิดหน่อย"},
+    {category:"สุขภาพ", zh:"我对这种药过敏。", reading:"หว่อ ตุ้ย เจ้อ จ่ง เย่า กั้ว หมิ่น", th:"ฉันแพ้ยาชนิดนี้"},
+    {category:"สุขภาพ", zh:"请问，附近有药店吗？", reading:"ฉิ่ง เวิ่น, ฟู่ จิ้น โหย่ว เย่า เตี้ยน มา", th:"ขอถามหน่อย แถวนี้มีร้านขายยาไหม"},
+    {category:"สุขภาพ", zh:"我需要买止痛药。", reading:"หว่อ ซวี เย่า หม่าย จื่อ ท่ง เย่า", th:"ฉันต้องการซื้อยาแก้ปวด"},
+    {category:"สุขภาพ", zh:"我肚子疼，可能吃坏东西了。", reading:"หว่อ ตู้ จึ เถิง, เขอ เหนิง ชือ ฮว้าย ตง ซี เลอ", th:"ฉันปวดท้อง อาจกินของที่ไม่ดีเข้าไป"},
+    {category:"สุขภาพ", zh:"请问，洗手间有无障碍设施吗？", reading:"ฉิ่ง เวิ่น, สี โส่ว เจียน โหย่ว อู๋ จ้าง อ้าย เซ่อ ซือ มา", th:"ขอถามหน่อย ห้องน้ำมีสิ่งอำนวยความสะดวกสำหรับผู้พิการไหม"},
+    {category:"สุขภาพ", zh:"我需要休息一下。", reading:"หว่อ ซวี เย่า ซิว ซี อี๋ เซี่ย", th:"ฉันต้องการพักสักหน่อย"},
+    {category:"สุขภาพ", zh:"请告诉医生我对青霉素过敏。", reading:"ฉิ่ง เก้า ซู่ อี เซิง หว่อ ตุ้ย ชิง เหมย ซู่ กั้ว หมิ่น", th:"กรุณาบอกแพทย์ว่าฉันแพ้ยาเพนิซิลลิน"},
+
+    // เหตุฉุกเฉินและขอความช่วยเหลือ
+    {category:"ฉุกเฉิน", zh:"请帮帮我，我迷路了。", reading:"ฉิ่ง ปัง ปัง หว่อ, หว่อ หมี่ ลู่ เลอ", th:"ช่วยฉันหน่อย ฉันหลงทาง"},
+    {category:"ฉุกเฉิน", zh:"请帮我叫警察。", reading:"ฉิ่ง ปัง หว่อ เจี้ยว จิ่ง ฉา", th:"ช่วยเรียกตำรวจให้ฉันหน่อย"},
+    {category:"ฉุกเฉิน", zh:"请帮我叫救护车。", reading:"ฉิ่ง ปัง หว่อ เจี้ยว จิ้ว ฮู่ เชอ", th:"ช่วยเรียกรถพยาบาลให้ฉันหน่อย"},
+    {category:"ฉุกเฉิน", zh:"我的钱包不见了。", reading:"หว่อ เตอะ เฉียน เปา ปู๋ เจี้ยน เลอ", th:"กระเป๋าสตางค์ของฉันหาย"},
+    {category:"ฉุกเฉิน", zh:"有人拿走了我的护照。", reading:"โหย่ว เหริน หนา โจ่ว เลอ หว่อ เตอะ ฮู่ เจ้า", th:"มีคนเอาหนังสือเดินทางของฉันไป"},
+    {category:"ฉุกเฉิน", zh:"请带我去最近的警察局。", reading:"ฉิ่ง ไต้ หว่อ ชวี่ จุ้ย จิ้น เตอะ จิ่ง ฉา จวี๋", th:"กรุณาพาฉันไปสถานีตำรวจที่ใกล้ที่สุด"},
+    {category:"ฉุกเฉิน", zh:"我和家人走散了。", reading:"หว่อ เหอ เจีย เหริน โจ่ว ซ่าน เลอ", th:"ฉันพลัดหลงกับครอบครัว"},
+    {category:"ฉุกเฉิน", zh:"请用这个电话号码联系我的家人。", reading:"ฉิ่ง ย่ง เจ้อ เก้อ เตี้ยน ฮว่า ห้าว หม่า เหลียน ซี่ หว่อ เตอะ เจีย เหริน", th:"กรุณาใช้หมายเลขโทรศัพท์นี้ติดต่อครอบครัวของฉัน"},
+    {category:"ฉุกเฉิน", zh:"这里发生了什么事？", reading:"เจ้อ หลี่ ฟา เซิง เลอ เสิน เมอ ซื่อ", th:"ที่นี่เกิดอะไรขึ้น"},
+    {category:"ฉุกเฉิน", zh:"请不要离开，警察马上就到。", reading:"ฉิ่ง ปู๋ เย่า หลี ไค, จิ่ง ฉา หมา ซ่าง จิ้ว เต้า", th:"กรุณาอย่าเพิ่งไป ตำรวจกำลังจะมาถึง"}
+  ];
+
+  const list = document.querySelector("#phraseList");
+  const search = document.querySelector("#search");
+  const category = document.querySelector("#category");
+  const count = document.querySelector("#resultCount");
+  const favButton = document.querySelector("#favoritesOnly");
+  let showFavorites = false;
+  const saved = new Set(JSON.parse(localStorage.getItem("chinaTripFavorites") || "[]"));
+
+  const categories = ["ทุกหมวด", ...new Set(phrases.map(p => p.category))];
+  category.innerHTML = categories.map(c => `<option>${c}</option>`).join("");
+
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const selected = category.value;
+    const results = phrases.filter(p => {
+      const matchesText = `${p.zh} ${p.reading} ${p.th} ${p.category}`.toLowerCase().includes(q);
+      const matchesCategory = selected === "ทุกหมวด" || p.category === selected;
+      const matchesFavorite = !showFavorites || saved.has(p.zh);
+      return matchesText && matchesCategory && matchesFavorite;
+    });
+
+    count.textContent = `พบ ${results.length} ประโยค จากทั้งหมด ${phrases.length} ประโยค`;
+    list.innerHTML = results.length ? results.map(p => `
+      <article class="card">
+        <div class="card-top">
+          <span class="category">${p.category}</span>
+          <button class="favorite" data-fav="${escapeHtml(p.zh)}"
+            aria-label="บันทึกเป็นประโยคโปรด">${saved.has(p.zh) ? "💛" : "🤍"}</button>
+        </div>
+        <div class="chinese">${escapeHtml(p.zh)}</div>
+        <div class="reading">🔤 ${escapeHtml(p.reading)}</div>
+        <div class="translation">🇹🇭 ${escapeHtml(p.th)}</div>
+        <button class="speak" data-speak="${escapeHtml(p.zh)}">🔊 แตะเพื่อฟัง</button>
+      </article>
+    `).join("") : `<div class="empty">ไม่เจอประโยคที่ค้นหา ลองคำอื่นดูนะ 🐾</div>`;
+  }
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
+  }
+
+  list.addEventListener("click", event => {
+    const speakButton = event.target.closest("[data-speak]");
+    const favButton = event.target.closest("[data-fav]");
+
+    if (speakButton) {
+      if (!("speechSynthesis" in window)) {
+        alert("เบราว์เซอร์นี้ยังไม่รองรับการอ่านออกเสียง");
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(speakButton.dataset.speak);
+      utterance.lang = "zh-CN";
+      utterance.rate = 0.82;
+      speechSynthesis.speak(utterance);
+    }
+
+    if (favButton) {
+      const phrase = favButton.dataset.fav;
+      saved.has(phrase) ? saved.delete(phrase) : saved.add(phrase);
+      localStorage.setItem("chinaTripFavorites", JSON.stringify([...saved]));
+      render();
+    }
+  });
+
+  search.addEventListener("input", render);
+  category.addEventListener("change", render);
+  favButton.addEventListener("click", () => {
+    showFavorites = !showFavorites;
+    favButton.textContent = showFavorites ? "💛 ดูทั้งหมด" : "♡ ประโยคโปรด";
+    render();
+  });
+
+  let installPrompt;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    document.querySelector("#installBtn").hidden = false;
+  });
+  document.querySelector("#installBtn").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt = null;
+    document.querySelector("#installBtn").hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
+  }
+
+  render();
+</script>
+</body>
+</html><!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7df">
   <meta name="description" content="เรียนประโยคภาษาจีนที่ใช้บ่อยเวลาเดินทาง">
   <link rel="manifest" href="./manifest.json">
   <title>จีนเที่ยวเพลิน 🐼</title>
