@@ -1,559 +1,285 @@
-@import url("https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap");
-
-:root {
-  font-family: "Kanit", "Noto Sans SC", sans-serif;
-  color: #1f2544;
-  background: #fff9eb;
-  font-synthesis: none;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  background:
-    radial-gradient(circle at top left, #fff0bd 0, transparent 30%),
-    #fff9eb;
-}
-
-button,
-input {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.45;
-}
-
-.app-shell {
-  min-height: 100vh;
-}
-
-.container {
-  width: min(1180px, calc(100% - 32px));
-  margin: 0 auto;
-}
-
-.hero {
-  position: relative;
-  overflow: hidden;
-  padding: 46px 0 86px;
-  color: white;
-  text-align: center;
-  background: linear-gradient(125deg, #6d28d9, #a855f7 48%, #ec4899);
-  border-radius: 0 0 48px 48px;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-}
-
-.hero h1 {
-  margin: 16px 0 8px;
-  font-size: clamp(2rem, 7vw, 4.2rem);
-  line-height: 1.12;
-  font-weight: 800;
-}
-
-.hero h1 span {
-  color: #fde68a;
-}
-
-.hero p {
-  margin: 0;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  opacity: 0.94;
-}
-
-.brand-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  border-radius: 999px;
-  backdrop-filter: blur(8px);
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: min(680px, 100%);
-  margin: 28px auto 0;
-  padding: 7px 10px 7px 18px;
-  color: #7c3aed;
-  background: white;
-  border-radius: 18px;
-  box-shadow: 0 14px 30px rgba(46, 16, 101, 0.2);
-}
-
-.search-box input {
-  width: 100%;
-  padding: 10px 0;
-  color: #292248;
-  border: 0;
-  outline: 0;
-  background: transparent;
-}
-
-.clear-search {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  color: #7c3aed;
-  border: 0;
-  border-radius: 50%;
-  background: #f3e8ff;
-}
-
-.hero-decoration {
-  position: absolute;
-  z-index: 1;
-  user-select: none;
-  opacity: 0.92;
-}
-
-.decoration-one {
-  top: 35px;
-  left: 8%;
-  font-size: 4rem;
-}
-
-.decoration-two {
-  top: 80px;
-  right: 10%;
-  font-size: 4rem;
-  transform: rotate(-20deg);
-}
-
-.decoration-three {
-  bottom: 8px;
-  left: 17%;
-  font-size: 4rem;
-}
-
-.main-content {
-  padding: 0 0 60px;
-}
-
-.progress-panel {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: -39px;
-  padding: 22px 28px;
-  background: white;
-  border: 1px solid #f6e7c3;
-  border-radius: 24px;
-  box-shadow: 0 16px 40px rgba(95, 53, 20, 0.12);
-}
-
-.eyebrow {
-  margin: 0;
-  color: #a16207;
-  font-size: 0.84rem;
-  font-weight: 600;
-}
-
-.progress-panel h2 {
-  margin: 3px 0 0;
-  font-size: clamp(1.15rem, 3vw, 1.55rem);
-}
-
-.stat-row {
-  display: flex;
-  gap: 10px;
-}
-
-.stat-item {
-  min-width: 98px;
-  padding: 7px 12px;
-  text-align: center;
-  background: #fff8df;
-  border-radius: 16px;
-}
-
-.stat-item strong {
-  display: block;
-  color: #7c3aed;
-  font-size: 1.35rem;
-}
-
-.stat-item span {
-  color: #766b62;
-  font-size: 0.76rem;
-}
-
-.category-section {
-  margin-top: 35px;
-}
-
-.section-heading,
-.result-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.section-heading h2,
-.result-header h2 {
-  margin: 0;
-  font-size: 1.35rem;
-}
-
-.favorite-filter,
-.reset-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 9px 14px;
-  color: #6b556e;
-  font-size: 0.88rem;
-  font-weight: 600;
-  border: 0;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 4px 13px rgba(65, 31, 77, 0.08);
-}
-
-.favorite-filter.active {
-  color: #e11d48;
-  background: #fff1f2;
-}
-
-.category-list {
-  display: flex;
-  gap: 10px;
-  margin-top: 15px;
-  padding: 4px 1px 10px;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-
-.category-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  flex: 0 0 auto;
-  padding: 10px 14px;
-  color: #4e4953;
-  font-size: 0.91rem;
-  font-weight: 600;
-  white-space: nowrap;
-  border: 2px solid transparent;
-  border-radius: 16px;
-  background: white;
-  box-shadow: 0 4px 12px rgba(65, 31, 77, 0.08);
-  transition: transform 0.2s, border-color 0.2s, background 0.2s;
-}
-
-.category-button:hover {
-  transform: translateY(-2px);
-}
-
-.category-button.active {
-  color: var(--category-color);
-  border-color: var(--category-color);
-  background: color-mix(in srgb, var(--category-color) 10%, white);
-}
-
-.category-emoji {
-  font-size: 1.3rem;
-}
-
-.result-header {
-  margin: 30px 0 15px;
-}
-
-.result-header p {
-  margin: 2px 0 0;
-  color: #84776d;
-  font-size: 0.91rem;
-}
-
-.reset-button {
-  color: #7c3aed;
-}
-
-.sentence-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.sentence-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 270px;
-  padding: 17px;
-  outline: none;
-  background: white;
-  border: 2px solid transparent;
-  border-radius: 25px;
-  box-shadow: 0 7px 20px rgba(86, 53, 44, 0.09);
-  transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
-}
-
-.sentence-card:hover,
-.sentence-card:focus-visible {
-  transform: translateY(-5px);
-  border-color: #f9a8d4;
-  box-shadow: 0 15px 30px rgba(126, 55, 106, 0.16);
-}
-
-.sentence-card.speaking {
-  border-color: #8b5cf6;
-  background: #fcfaff;
-}
-
-.card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.sentence-number {
-  padding: 4px 9px;
-  color: #9d5c16;
-  font-size: 0.76rem;
-  font-weight: 700;
-  background: #fff4c8;
-  border-radius: 999px;
-}
-
-.heart-button {
-  display: grid;
-  width: 35px;
-  height: 35px;
-  place-items: center;
-  color: #c5bdc8;
-  border: 0;
-  border-radius: 50%;
-  background: #faf7fb;
-}
-
-.heart-button.liked {
-  color: #f43f5e;
-  background: #fff1f2;
-}
-
-.sentence-body {
-  flex: 1;
-  padding: 14px 3px;
-  text-align: center;
-}
-
-.sentence-body h3 {
-  margin: 0;
-  color: #33206c;
-  font-family: "Noto Sans SC", "Kanit", sans-serif;
-  font-size: clamp(1.55rem, 3vw, 2rem);
-  line-height: 1.3;
-}
-
-.thai-reading {
-  margin: 10px 0 0;
-  color: #8b5cf6;
-  font-size: 0.96rem;
-  font-weight: 600;
-}
-
-.divider {
-  width: 54px;
-  height: 3px;
-  margin: 15px auto;
-  background: #f7c9e4;
-  border-radius: 999px;
-}
-
-.thai-meaning {
-  margin: 0;
-  color: #665d5c;
-  font-size: 0.94rem;
-  line-height: 1.5;
-}
-
-.listen-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  width: 100%;
-  padding: 11px;
-  color: #a21caf;
-  font-size: 0.88rem;
-  font-weight: 700;
-  border: 0;
-  border-radius: 14px;
-  background: #fdf2ff;
-}
-
-.listen-button:hover,
-.listen-button.playing {
-  color: white;
-  background: linear-gradient(90deg, #8b5cf6, #d946ef);
-}
-
-.pagination {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  margin-top: 32px;
-}
-
-.pagination button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 10px 14px;
-  color: #6d28d9;
-  font-weight: 700;
-  border: 0;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 4px 12px rgba(65, 31, 77, 0.08);
-}
-
-.pagination span {
-  color: #6b6161;
-  font-size: 0.9rem;
-}
-
-.pagination strong {
-  color: #6d28d9;
-}
-
-.empty-state {
-  padding: 56px 20px;
-  text-align: center;
-  background: white;
-  border-radius: 24px;
-}
-
-.empty-state > div {
-  font-size: 3.4rem;
-}
-
-.empty-state h2 {
-  margin: 8px 0 2px;
-}
-
-.empty-state p {
-  margin: 0;
-  color: #766b62;
-}
-
-.empty-state button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  margin-top: 18px;
-  padding: 11px 16px;
-  color: white;
-  font-weight: 600;
-  border: 0;
-  border-radius: 14px;
-  background: #7c3aed;
-}
-
-footer {
-  padding: 25px;
-  color: #8a7e72;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-footer p {
-  margin: 0;
-}
-
-@media (max-width: 920px) {
-  .sentence-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .container {
-    width: min(100% - 24px, 1180px);
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7df">
+  <meta name="description" content="เรียนประโยคภาษาจีนที่ใช้บ่อยเวลาเดินทาง">
+  <link rel="manifest" href="./manifest.json">
+  <title>จีนเที่ยวเพลิน 🐼</title>
+  <style>
+    :root {
+      --ink: #25304a;
+      --muted: #69738b;
+      --paper: #fffdf7;
+      --yellow: #ffd45c;
+      --pink: #ff8292;
+      --blue: #78c9e8;
+      --green: #85d6ae;
+      --shadow: 0 8px 24px #36415a14;
+      font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(160deg, #fff6d8, #fff9f5 48%, #eaf8ff);
+      min-height: 100vh;
+    }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(1100px, 100% - 28px); margin: auto; }
+    header {
+      padding: 26px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mascot {
+      width: 58px; height: 58px; display: grid; place-items: center;
+      background: var(--yellow); border-radius: 20px; font-size: 34px;
+      transform: rotate(-5deg);
+    }
+    h1 { margin: 0; font-size: clamp(23px, 5vw, 34px); }
+    .subtitle { color: var(--muted); margin-top: 3px; }
+    .pill {
+      border: 0; border-radius: 999px; padding: 10px 15px;
+      background: white; box-shadow: var(--shadow); color: var(--ink);
+      font-weight: 700;
+    }
+    .hero {
+      background: #fff; border-radius: 26px; padding: 20px;
+      box-shadow: var(--shadow); display: grid;
+      grid-template-columns: 1fr auto; gap: 16px; align-items: center;
+    }
+    .hero h2 { margin: 0 0 5px; }
+    .hero p { color: var(--muted); margin: 0; }
+    .hero-art { font-size: 46px; }
+    .controls {
+      display: grid; grid-template-columns: 1fr 220px; gap: 10px;
+      margin: 18px 0 12px;
+    }
+    input, select {
+      width: 100%; padding: 13px 15px; border: 2px solid #edf0f5;
+      border-radius: 15px; background: white; color: var(--ink); outline: none;
+    }
+    input:focus, select:focus { border-color: var(--blue); }
+    .meta {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; margin: 10px 2px 14px; color: var(--muted);
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px; padding-bottom: 34px;
+    }
+    .card {
+      background: white; border-radius: 20px; padding: 16px;
+      box-shadow: var(--shadow); border: 2px solid transparent;
+      transition: transform .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; }
+    .category {
+      display: inline-block; background: #eff9ff; color: #377b9b;
+      border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+    }
+    .favorite {
+      border: 0; background: transparent; font-size: 21px; padding: 0 3px;
+    }
+    .chinese {
+      font-size: clamp(23px, 4vw, 30px); font-weight: 800;
+      line-height: 1.35; margin: 13px 0 4px;
+    }
+    .reading { color: #a05eab; font-weight: 700; }
+    .translation { margin-top: 8px; color: var(--muted); }
+    .speak {
+      margin-top: 13px; border: 0; border-radius: 12px; padding: 9px 12px;
+      background: #fff0b9; color: var(--ink); font-weight: 800;
+    }
+    .speak:active { transform: scale(.97); }
+    .empty {
+      grid-column: 1 / -1; text-align: center; padding: 35px;
+      background: white; border-radius: 20px; color: var(--muted);
+    }
+    footer { color: var(--muted); text-align: center; padding: 0 0 28px; }
+    @media (max-width: 650px) {
+      .wrap { width: min(100% - 20px, 520px); }
+      header { padding-top: 16px; }
+      .hero { padding: 16px; }
+      .controls { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; gap: 10px; }
+      .card { padding: 14px; }
+      .subtitle { font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="mascot" aria-hidden="true">🐼</div>
+        <div>
+          <h1>จีนเที่ยวเพลิน</h1>
+          <div class="subtitle">ประโยคจีนจำเป็น เที่ยวได้มั่นใจ ✨</div>
+        </div>
+      </div>
+      <button class="pill" id="installBtn" hidden>ติดตั้งแอป</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>พร้อมออกไปผจญภัยหรือยัง? 🧳</h2>
+        <p>เลือกหมวด ค้นหาประโยค หรือแตะปุ่มลำโพงเพื่อฟังเสียงภาษาจีน</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">🗺️✈️</div>
+    </section>
+
+    <section class="controls" aria-label="ค้นหาและเลือกหมวด">
+      <input id="search" type="search" placeholder="🔎 ค้นหาประโยค เช่น ห้องน้ำ, ราคา, โรงแรม">
+      <select id="category" aria-label="เลือกหมวด"></select>
+    </section>
+
+    <div class="meta">
+      <span id="resultCount">กำลังโหลด…</span>
+      <button class="pill" id="favoritesOnly">♡ ประโยคโปรด</button>
+    </div>
+
+    <section class="grid" id="phraseList" aria-live="polite"></section>
+    <footer>คำอ่านภาษาไทยเป็นเสียงประมาณ • เสียงอ่านต้องรองรับภาษาจีนในอุปกรณ์ของคุณ</footer>
+  </main>
+
+<script>
+  // เพิ่มประโยคได้โดยคัดลอกหนึ่งรายการ แล้วแก้ category, zh, reading และ th
+  const phrases = [
+    {category:"คำทักทาย", zh:"你好。", reading:"หนี่ ห่าว", th:"สวัสดี"},
+    {category:"คำทักทาย", zh:"谢谢。", reading:"เซี่ย เซี่ย", th:"ขอบคุณ"},
+    {category:"คำทักทาย", zh:"不好意思。", reading:"ปู้ ห่าว อี้ ซือ", th:"ขอโทษนะ / ขอรบกวนหน่อย"},
+    {category:"คำทักทาย", zh:"请问，洗手间在哪里？", reading:"ฉิ่ง เวิ่น, สี โส่ว เจียน ไจ้ หน่า หลี่", th:"ขอถามหน่อย ห้องน้ำอยู่ที่ไหน"},
+    {category:"คำทักทาย", zh:"我听不懂。", reading:"หว่อ ทิง ปู้ ต่ง", th:"ฉันฟังไม่เข้าใจ"},
+    {category:"คำทักทาย", zh:"请说慢一点。", reading:"ฉิ่ง ซัว ม่าน อี้ เตี่ยน", th:"กรุณาพูดช้าลงหน่อย"},
+    {category:"คำทักทาย", zh:"可以用英语说吗？", reading:"เขอ อี่ ย่ง อิง อวี่ ซัว มา", th:"พูดภาษาอังกฤษได้ไหม"},
+    {category:"เดินทาง", zh:"请带我去这个地址。", reading:"ฉิ่ง ไต้ หว่อ ชวี่ เจ้อ เก้อ ตี้ จื่อ", th:"กรุณาพาฉันไปที่อยู่นี้"},
+    {category:"เดินทาง", zh:"去机场要多久？", reading:"ชวี่ จี ฉ่าง เย่า ตัว จิ่ว", th:"ไปสนามบินใช้เวลานานเท่าไร"},
+    {category:"เดินทาง", zh:"请在这里停车。", reading:"ฉิ่ง ไจ้ เจ้อ หลี่ ถิง เชอ", th:"กรุณาจอดตรงนี้"},
+    {category:"เดินทาง", zh:"最近的地铁站在哪里？", reading:"จุ้ย จิ้น เตอะ ตี้ เถี่ย จ้าน ไจ้ หน่า หลี่", th:"สถานีรถไฟใต้ดินที่ใกล้ที่สุดอยู่ที่ไหน"},
+    {category:"เดินทาง", zh:"这辆车去市中心吗？", reading:"เจ้อ เหลี่ยง เชอ ชวี่ ซื่อ จง ซิน มา", th:"รถคันนี้ไปใจกลางเมืองไหม"},
+    {category:"เดินทาง", zh:"请给我一张票。", reading:"ฉิ่ง เก่ย หว่อ อี้ จาง เพี่ยว", th:"ขอตั๋วหนึ่งใบ"},
+    {category:"สนามบิน", zh:"我的航班几点起飞？", reading:"หว่อ เตอะ หาง ปาน จี่ เตี่ยน ฉี่ เฟย", th:"เที่ยวบินของฉันออกกี่โมง"},
+    {category:"สนามบิน", zh:"登机口在哪里？", reading:"เติง จี โข่ว ไจ้ หน่า หลี่", th:"ประตูขึ้นเครื่องอยู่ที่ไหน"},
+    {category:"สนามบิน", zh:"我的行李在哪里？", reading:"หว่อ เตอะ สิง หลี่ ไจ้ หน่า หลี่", th:"สัมภาระของฉันอยู่ที่ไหน"},
+    {category:"โรงแรม", zh:"我有预订。", reading:"หว่อ โหย่ว อวี้ ติ้ง", th:"ฉันจองไว้แล้ว"},
+    {category:"โรงแรม", zh:"请给我一间房。", reading:"ฉิ่ง เก่ย หว่อ อี้ เจียน ฝาง", th:"ขอห้องพักหนึ่งห้อง"},
+    {category:"โรงแรม", zh:"早餐几点开始？", reading:"จ่าว ชาน จี่ เตี่ยน ไค สื่อ", th:"อาหารเช้าเริ่มกี่โมง"},
+    {category:"โรงแรม", zh:"房间里没有热水。", reading:"ฝาง เจียน หลี่ เหมย โหย่ว เร่อ สุ่ย", th:"ในห้องไม่มีน้ำร้อน"},
+    {category:"ร้านอาหาร", zh:"请给我菜单。", reading:"ฉิ่ง เก่ย หว่อ ไช่ ตาน", th:"ขอเมนูหน่อย"},
+    {category:"ร้านอาหาร", zh:"这个是什么？", reading:"เจ้อ เก้อ ซื่อ เสิน เมอ", th:"อันนี้คืออะไร"},
+    {category:"ร้านอาหาร", zh:"我不吃辣。", reading:"หว่อ ปู้ ชือ ล่า", th:"ฉันไม่กินเผ็ด"},
+    {category:"ร้านอาหาร", zh:"请不要放花生。", reading:"ฉิ่ง ปู๋ เย่า ฟ่าง ฮวา เซิง", th:"กรุณาอย่าใส่ถั่วลิสง"},
+    {category:"ร้านอาหาร", zh:"买单，谢谢。", reading:"หม่าย ตาน, เซี่ย เซี่ย", th:"คิดเงินด้วย ขอบคุณ"},
+    {category:"ซื้อของ", zh:"这个多少钱？", reading:"เจ้อ เก้อ ตัว เส่า เฉียน", th:"อันนี้ราคาเท่าไร"},
+    {category:"ซื้อของ", zh:"可以便宜一点吗？", reading:"เขอ อี่ เพียน อี เตี่ยน มา", th:"ลดราคาอีกหน่อยได้ไหม"},
+    {category:"ซื้อของ", zh:"我可以试一下吗？", reading:"หว่อ เขอ อี่ ซื่อ อี เซี่ย มา", th:"ฉันลองได้ไหม"},
+    {category:"ซื้อของ", zh:"我只要这个。", reading:"หว่อ จื่อ เย่า เจ้อ เก้อ", th:"ฉันเอาแค่อันนี้"},
+    {category:"ฉุกเฉิน", zh:"请帮帮我。", reading:"ฉิ่ง ปัง ปัง หว่อ", th:"ช่วยฉันหน่อย"},
+    {category:"ฉุกเฉิน", zh:"请叫警察。", reading:"ฉิ่ง เจี้ยว จิ่ง ฉา", th:"กรุณาเรียกตำรวจ"},
+    {category:"ฉุกเฉิน", zh:"我需要看医生。", reading:"หว่อ ซวี เย่า คั่น อี เซิง", th:"ฉันต้องไปพบแพทย์"},
+    {category:"ฉุกเฉิน", zh:"请叫救护车。", reading:"ฉิ่ง เจี้ยว จิ้ว ฮู่ เชอ", th:"กรุณาเรียกรถพยาบาล"}
+  ];
+
+  const list = document.querySelector("#phraseList");
+  const search = document.querySelector("#search");
+  const category = document.querySelector("#category");
+  const count = document.querySelector("#resultCount");
+  const favButton = document.querySelector("#favoritesOnly");
+  let showFavorites = false;
+  const saved = new Set(JSON.parse(localStorage.getItem("chinaTripFavorites") || "[]"));
+
+  const categories = ["ทุกหมวด", ...new Set(phrases.map(p => p.category))];
+  category.innerHTML = categories.map(c => `<option>${c}</option>`).join("");
+
+  function render() {
+    const q = search.value.trim().toLowerCase();
+    const selected = category.value;
+    const results = phrases.filter(p => {
+      const matchesText = `${p.zh} ${p.reading} ${p.th} ${p.category}`.toLowerCase().includes(q);
+      const matchesCategory = selected === "ทุกหมวด" || p.category === selected;
+      const matchesFavorite = !showFavorites || saved.has(p.zh);
+      return matchesText && matchesCategory && matchesFavorite;
+    });
+
+    count.textContent = `พบ ${results.length} ประโยค จากทั้งหมด ${phrases.length} ประโยค`;
+    list.innerHTML = results.length ? results.map(p => `
+      <article class="card">
+        <div class="card-top">
+          <span class="category">${p.category}</span>
+          <button class="favorite" data-fav="${escapeHtml(p.zh)}"
+            aria-label="บันทึกเป็นประโยคโปรด">${saved.has(p.zh) ? "💛" : "🤍"}</button>
+        </div>
+        <div class="chinese">${escapeHtml(p.zh)}</div>
+        <div class="reading">🔤 ${escapeHtml(p.reading)}</div>
+        <div class="translation">🇹🇭 ${escapeHtml(p.th)}</div>
+        <button class="speak" data-speak="${escapeHtml(p.zh)}">🔊 แตะเพื่อฟัง</button>
+      </article>
+    `).join("") : `<div class="empty">ไม่เจอประโยคที่ค้นหา ลองคำอื่นดูนะ 🐾</div>`;
   }
 
-  .hero {
-    padding: 35px 0 67px;
-    border-radius: 0 0 34px 34px;
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, c =>
+      ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]));
   }
 
-  .decoration-one,
-  .decoration-two {
-    display: none;
+  list.addEventListener("click", event => {
+    const speakButton = event.target.closest("[data-speak]");
+    const favButton = event.target.closest("[data-fav]");
+
+    if (speakButton) {
+      if (!("speechSynthesis" in window)) {
+        alert("เบราว์เซอร์นี้ยังไม่รองรับการอ่านออกเสียง");
+        return;
+      }
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(speakButton.dataset.speak);
+      utterance.lang = "zh-CN";
+      utterance.rate = 0.82;
+      speechSynthesis.speak(utterance);
+    }
+
+    if (favButton) {
+      const phrase = favButton.dataset.fav;
+      saved.has(phrase) ? saved.delete(phrase) : saved.add(phrase);
+      localStorage.setItem("chinaTripFavorites", JSON.stringify([...saved]));
+      render();
+    }
+  });
+
+  search.addEventListener("input", render);
+  category.addEventListener("change", render);
+  favButton.addEventListener("click", () => {
+    showFavorites = !showFavorites;
+    favButton.textContent = showFavorites ? "💛 ดูทั้งหมด" : "♡ ประโยคโปรด";
+    render();
+  });
+
+  let installPrompt;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    document.querySelector("#installBtn").hidden = false;
+  });
+  document.querySelector("#installBtn").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    installPrompt = null;
+    document.querySelector("#installBtn").hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js"));
   }
 
-  .decoration-three {
-    right: 5%;
-    bottom: 5px;
-    left: auto;
-    font-size: 2.8rem;
-  }
-
-  .progress-panel,
-  .section-heading,
-  .result-header {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .progress-panel {
-    gap: 16px;
-    padding: 18px;
-    border-radius: 20px;
-  }
-
-  .stat-row {
-    width: 100%;
-  }
-
-  .stat-item {
-    flex: 1;
-  }
-
-  .favorite-filter,
-  .reset-button {
-    align-self: stretch;
-    justify-content: center;
-  }
-
-  .sentence-grid {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .sentence-card {
-    min-height: 235px;
-  }
-
-  .pagination {
-    gap: 8px;
-  }
-
-  .pagination button {
-    padding: 9px 10px;
-    font-size: 0.8rem;
-  }
-}
+  render();
+</script>
+</body>
+</html>
