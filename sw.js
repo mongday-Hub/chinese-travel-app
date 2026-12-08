@@ -1,4 +1,4 @@
-const CACHE_NAME = "chinatrip-v2.5";
+const CACHE_NAME = "chinatrip-v2.6";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", event => {
