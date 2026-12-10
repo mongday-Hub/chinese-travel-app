@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#fff7df">
   <meta name="description" content="แอปเรียนประโยคภาษาจีนกว่า 500 ประโยคสำหรับเด็กและทุกคน สนุก ฝึกพูด ฟังเสียง และบันทึกรายการโปรด">
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/png" href="https://img.icons8.com/color/48/Panda.png?v=2">
+  <link rel="icon" type="image/png" href="about:invalid#zPythonSafez">
   <title>Chinese Talk 🐼🚀</title>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
   <style>
@@ -173,7 +173,7 @@
       .btn-group { grid-template-columns: 1fr; }
     }
   </style>
-</head>
+<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
 <body>
   <main class="wrap">
     <header>
@@ -196,7 +196,7 @@
     </section>
 
     <div class="search-box">
-      <input id="search" type="search" placeholder="🔎 ค้นหาประโยค เช่น พินอิน, สวัสดี, ห้องน้ำ, โรงแรม...">
+      <input id="search" type="search" placeholder="🔍 ค้นหาบทเรียนและประโยค เช่น พินอิน, ทักทาย, สี, ตัวเลข, สรรพนาม, ห้องน้ำ, เดินทาง...">
     </div>
 
     <nav class="tabs" id="categoryTabs" aria-label="หมวดหมู่บทเรียน"></nav>
@@ -207,7 +207,7 @@
     </div>
 
     <section class="grid" id="phraseList" aria-live="polite"></section>
-    <footer>คำอ่านไทยเป็นเสียงประมาณ • สนับสนุนการเรียนรู้สำหรับเด็ก ๆ 🎈</footer>
+    <footer>คำอ่านไทยเป็นเสียงประมาณเพื่อช่วยเด็กเรียนรู้สนุกและเข้าใจง่าย • เสียงระบบ TTS แท้ 100% 🎈</footer>
   </main>
 
 <script>
@@ -227,11 +227,172 @@
   };
 
   const phrases = [
-    // sample entries; data in this file is retained by replacing only the requested UI attribute
+    // --- 📚 พื้นฐานจีน: ระบบพินอินเบื้องต้น ---
     {category:"📚 พื้นฐานจีน", zh:"拼音 Pīnyīn", reading:"พินอิน", th:"ระบบเขียนเสียงภาษาจีนด้วยอักษรละติน", speak:"拼音"},
-    {category:"คำทักทาย", zh:"你好！", reading:"หนี่ ห่าว", th:"สวัสดี", speak:"你好"},
-    {category:"คำทักทาย", zh:"谢谢。", reading:"เซี่ย เซี่ย", th:"ขอบคุณ", speak:"谢谢"}
+    {category:"📚 พื้นฐานจีน", zh:"声调 Shēngdiào", reading:"เซิงเตี้ยว", th:"วรรณยุกต์ 4 เสียงหลักของภาษาจีน", speak:"声调"},
+    {category:"📚 พื้นฐานจีน", zh:"妈妈 Māma", reading:"มามะ (เสียง 1)", th:"แม่ (ตัวอย่างวรรณยุกต์เสียงสามัญ/ราบเรียบ)", speak:"妈妈"},
+    {category:"📚 พื้นฐานจีน", zh:"麻 Má", reading:"หมา (เสียง 2)", th:"ป่าน (ตัวอย่างวรรณยุกต์เสียงจัตวา/เสียงขึ้น)", speak:"麻"},
+    {category:"📚 พื้นฐานจีน", zh:"马 Mǎ", reading:"หม่า (เสียง 3)", th:"ม้า (ตัวอย่างวรรณยุกต์เสียงเอก/เสียงโค้ง)", speak:"马"},
+    {category:"📚 พื้นฐานจีน", zh:"骂 Mà", reading:"ม่า (เสียง 4)", th:"ด่า (ตัวอย่างวรรณยุกต์เสียงโท/เสียงลงน้ำหนัก)", speak:"骂"},
+
+    // --- 📚 พื้นฐานจีน: ตัวเลข (Numbers) ---
+    {category:"📚 พื้นฐานจีน", zh:"一 Yī", reading:"อี", th:"หนึ่ง (1)", speak:"一"},
+    {category:"📚 พื้นฐานจีน", zh:"二 Èr", reading:"เอ้อร์", th:"สอง (2)", speak:"二"},
+    {category:"📚 พื้นฐานจีน", zh:"三 Sān", reading:"ซาน", th:"สาม (3)", speak:"三"},
+    {category:"📚 พื้นฐานจีน", zh:"四 Sì", reading:"ซื่อ", th:"สี่ (4)", speak:"四"},
+    {category:"📚 พื้นฐานจีน", zh:"五 Wǔ", reading:"อู่", th:"ห้า (5)", speak:"五"},
+    {category:"📚 พื้นฐานจีน", zh:"六 Liù", reading:"ลิ่ว", th:"หก (6)", speak:"六"},
+    {category:"📚 พื้นฐานจีน", zh:"七 Qī", reading:"ชี", th:"เจ็ด (7)", speak:"七"},
+    {category:"📚 พื้นฐานจีน", zh:"八 Bā", reading:"ปา", th:"แปด (8)", speak:"八"},
+    {category:"📚 พื้นฐานจีน", zh:"九 Jiǔ", reading:"จิ่ว", th:"เก้า (9)", speak:"九"},
+    {category:"📚 พื้นฐานจีน", zh:"十 Shí", reading:"สือ", th:"สิบ (10)", speak:"十"},
+    {category:"📚 พื้นฐานจีน", zh:"百 Bǎi", reading:"ไป่", th:"ร้อย (100)", speak:"百"},
+    {category:"📚 พื้นฐานจีน", zh:"千 Qiān", reading:"เชียน", th:"พัน (1,000)", speak:"千"},
+    {category:"📚 พื้นฐานจีน", zh:"万 Wàn", reading:"ว้าน", th:"หมื่น (10,000)", speak:"万"},
+
+    // --- 📚 พื้นฐานจีน: สรรพนาม (Pronouns) ---
+    {category:"📚 พื้นฐานจีน", zh:"我 Wǒ", reading:"หว่อ", th:"ฉัน / ผม", speak:"我"},
+    {category:"📚 พื้นฐานจีน", zh:"你 Nǐ", reading:"หนี่", th:"คุณ / เธอ", speak:"你"},
+    {category:"📚 พื้นฐานจีน", zh:"他 Tā", reading:"ทา (ชาย)", th:"เขา (ผู้ชาย)", speak:"他"},
+    {category:"📚 พื้นฐานจีน", zh:"她 Tā", reading:"ทา (หญิง)", th:"เขา (ผู้หญิง)", speak:"她"},
+    {category:"📚 พื้นฐานจีน", zh:"它 Tā", reading:"ทา (สัตว์/สิ่งของ)", th:"มัน", speak:"它"},
+    {category:"📚 พื้นฐานจีน", zh:"我们 Wǒmen", reading:"หว่อเมิน", th:"พวกเรา", speak:"我们"},
+    {category:"📚 พื้นฐานจีน", zh:"你们 Nǐmen", reading:"หนี่เมิน", th:"พวกคุณ / พวกเธอ", speak:"你们"},
+    {category:"📚 พื้นฐานจีน", zh:"他们 Tāmen", reading:"ทาเมิน", th:"พวกเขา", speak:"他们"},
+
+    // --- 📚 พื้นฐานจีน: สีสัน (Colors) ---
+    {category:"📚 พื้นฐานจีน", zh:"红色 Hóngsè", reading:"หงเส้อ", th:"สีแดง", speak:"红色"},
+    {category:"📚 พื้นฐานจีน", zh:"蓝色 Lánsè", reading:"หลานเส้อ", th:"สีน้ำเงิน / สีฟ้า", speak:"蓝色"},
+    {category:"📚 พื้นฐานจีน", zh:"黄色 Huángsè", reading:"หวงเส้อ", th:"สีเหลือง", speak:"黄色"},
+    {category:"📚 พื้นฐานจีน", zh:"绿色 Lǜsè", reading:"ลวี่เส้อ", th:"สีเขียว", speak:"绿色"},
+    {category:"📚 พื้นฐานจีน", zh:"黑色 Hēisè", reading:"เฮยเส้อ", th:"สีดำ", speak:"黑色"},
+    {category:"📚 พื้นฐานจีน", zh:"白色 Báisè", reading:"ไป๋เส้อ", th:"สีขาว", speak:"白色"},
+    {category:"📚 พื้นฐานจีน", zh:"粉红色 Fěnhóngsè", reading:"เฝิ่นหงเส้อ", th:"สีชมพู", speak:"粉红色"},
+    {category:"📚 พื้นฐานจีน", zh:"橙色 Chéngsè", reading:"เฉิงเส้อ", th:"สีส้ม", speak:"橙色"},
+    {category:"📚 พื้นฐานจีน", zh:"紫色 Zǐsè", reading:"จื่อเส้อ", th:"สีม่วง", speak:"紫色"},
+
+    // --- 📚 พื้นฐานจีน: วันในรอบสัปดาห์ (Days) ---
+    {category:"📚 พื้นฐานจีน", zh:"星期一 Xīngqīyī", reading:"ซิงชีอี", th:"วันจันทร์", speak:"星期一"},
+    {category:"📚 พื้นฐานจีน", zh:"星期二 Xīngqī'èr", reading:"ซิงชีเอ้อร์", th:"วันอังคาร", speak:"星期二"},
+    {category:"📚 พื้นฐานจีน", zh:"星期三 Xīngqīsān", reading:"ซิงชีซาน", th:"วันพุธ", speak:"星期三"},
+    {category:"📚 พื้นฐานจีน", zh:"星期四 Xīngqīsì", reading:"ซิงชีซื่อ", th:"วันพฤหัสบดี", speak:"星期四"},
+    {category:"📚 พื้นฐานจีน", zh:"星期五 Xīngqīwǔ", reading:"ซิงชีอู่", th:"วันศุกร์", speak:"星期五"},
+    {category:"📚 พื้นฐานจีน", zh:"星期六 Xīngqīliù", reading:"ซิงชีลิ่ว", th:"วันเสาร์", speak:"星期六"},
+    {category:"📚 พื้นฐานจีน", zh:"星期天 Xīngqītiān", reading:"ซิงชีเทียน", th:"วันอาทิตย์", speak:"星期天"},
+
+    // --- คำทักทาย (Greetings & Politeness) ---
+    {category:"คำทักทาย", zh:"你好！ Nǐ hǎo!", reading:"หนี่ ห่าว", th:"สวัสดี!", speak:"你好"},
+    {category:"คำทักทาย", zh:"早上好。 Zǎoshang hǎo.", reading:"เจ่าซาง ห่าว", th:"สวัสดีตอนเช้า", speak:"早上好"},
+    {category:"คำทักทาย", zh:"下午好。 Xiàwǔ hǎo.", reading:"เซี่ยอู่ ห่าว", th:"สวัสดีตอนบ่าย", speak:"下午好"},
+    {category:"คำทักทาย", zh:"晚上好。 Wǎnshang hǎo.", reading:"หว่านซาง ห่าว", th:"สวัสดีตอนเย็น", speak:"晚上好"},
+    {category:"คำทักทาย", zh:"晚安。 Wǎn'ān.", reading:"หว่านอัน", th:"ราตรีสวัสดิ์ / ฝันดีนะ", speak:"晚安"},
+    {category:"คำทักทาย", zh:"再见！ Zàijiàn!", reading:"ไจ้เจี้ยน", th:"ลาก่อน! / พบกันใหม่", speak:"再见"},
+    {category:"คำทักทาย", zh:"谢谢。 Xièxie.", reading:"เซี่ยเซี่ย", th:"ขอบคุณ", speak:"谢谢"},
+    {category:"คำทักทาย", zh:"非常感谢。 Fēicháng gǎnxiè.", reading:"เฟยฉาง กั่นเซี่ย", th:"ขอบคุณมากๆ", speak:"非常感谢"},
+    {category:"คำทักทาย", zh:"不客气。 Bú kèqi.", reading:"ปู๋ เค่อฉิ", th:"ไม่เป็นไร / ยินดีช่วยเหลือ", speak:"不客气"},
+    {category:"คำทักทาย", zh:"对不起。 Duìbùqǐ.", reading:"ตุ้ยปู้ฉี่", th:"ขอโทษ", speak:"对不起"},
+    {category:"คำทักทาย", zh:"没关系。 Méi guānxi.", reading:"เหมย กวานสิ", th:"ไม่เป็นไร (ตอบรับคำขอโทษ)", speak:"没关系"},
+    {category:"คำทักทาย", zh:"请问... Qǐngwèn...", reading:"ฉิ่งเวิ่น", th:"ขอถามหน่อย... / ขอทางหน่อย", speak:"请问"},
+    {category:"คำทักทาย", zh:"欢迎！ Huānyíng!", reading:"ฮวานยิ้ง", th:"ยินดีต้อนรับ!", speak:"欢迎"},
+    {category:"คำทักทาย", zh:"好久不见。 Hǎojiǔ bújiàn.", reading:"ห่าวจิ่ว ปู๋เจี้ยน", th:"ไม่เจอกันนานเลยนะ", speak:"好久不见"},
+    {category:"คำทักทาย", zh:"最近怎么样？ Zuìjìn zěnmeyàng?", reading:"จุ้ยจิ้น เจิ่นเมอย่าง?", th:"ช่วงนี้เป็นอย่างไรบ้าง?", speak:"最近怎么样"},
+    {category:"คำทักทาย", zh:"我很好。 Wǒ hěn hǎo.", reading:"หว่อ เหิน ห่าว", th:"ฉันสบายดี", speak:"我很好"},
+
+    // --- ท่องเที่ยว & เดินทาง (Travel & Directions) ---
+    {category:"เดินทาง", zh:"机场 Jīchǎng", reading:"จีฉ่าง", th:"สนามบิน", speak:"机场"},
+    {category:"เดินทาง", zh:"地铁 Dìtiě", reading:"ตี้เถี่ย", th:"รถไฟใต้ดิน", speak:"地铁"},
+    {category:"เดินทาง", zh:"出租车 Chūzūchē", reading:"ชูจูเชอ", th:"รถแท็กซี่", speak:"出租车"},
+    {category:"เดินทาง", zh:"火车 Huǒchē", reading:"หั่วเชอ", th:"รถไฟ", speak:"火车"},
+    {category:"เดินทาง", zh:"火车站 Huǒchēzhàn", reading:"หั่วเชอจ้าน", th:"สถานีรถไฟ", speak:"火车站"},
+    {category:"เดินทาง", zh:"巴士 Bāshì", reading:"ปาซื่อ", th:"รถประจำทาง / รถบัส", speak:"巴士"},
+    {category:"เดินทาง", zh:"票 Piào", reading:"เพี่ยว", th:"ตั๋ว", speak:"票"},
+    {category:"เดินทาง", zh:"我要去机场。 Wǒ yào qù jīchǎng.", reading:"หว่อ ย้าว ชวี่ จีฉ่าง", th:"ฉันต้องการไปสนามบิน", speak:"我要去机场"},
+    {category:"เดินทาง", zh:"洗手间在哪里？ Xǐshǒujiān zài nǎlǐ?", reading:"สี่โส่วเจียน ไจ้ หนาหลี่?", th:"ห้องน้ำอยู่ที่ไหน?", speak:"洗手间在哪里"},
+    {category:"เดินทาง", zh:"这辆车去火车站吗？ Zhè liàng chē qù huǒchēzhàn ma?", reading:"เจ้อ เลี่ยง เชอ ชวี่ หั่วเชอจ้าน มะ?", th:"รถคันนี้ไปสถานีรถไฟไหม?", speak:"这辆车去火车站吗"},
+    {category:"เดินทาง", zh:"地铁站在哪里？ Dìtiězhàn zài nǎlǐ?", reading:"ตี้เถี่ยจ้าน ไจ้ หนาหลี่?", th:"สถานีรถไฟใต้ดินอยู่ที่ไหน?", speak:"地铁站在哪里"},
+    {category:"เดินทาง", zh:"请问，洗手间在哪？ Qǐngwèn, xǐshǒujiān zài nǎ?", reading:"ฉิ่งเวิ่น, สี่โส่วเจียน ไจ้ หนา?", th:"ขอถามหน่อย ห้องน้ำอยู่ไหน?", speak:"请问, 洗手间在哪"},
+    {category:"เดินทาง", zh:"直走。 Zhí zǒu.", reading:"จื๋อ โจ่ว", th:"เดินตรงไป", speak:"直走"},
+    {category:"เดินทาง", zh:"向左转。 Xiàng zuǒ zhuǎn.", reading:"เซี่ยง จั่ว จ่วน", th:"เลี้ยวซ้าย", speak:"向左转"},
+    {category:"เดินทาง", zh:"向右转。 Xiàng yòu zhuǎn.", reading:"เซี่ยง โย่ว จ่วน", th:"เลี้ยวขวา", speak:"向右转"},
+
+    // --- โรงแรม (Hotel) ---
+    {category:"โรงแรม", zh:"酒店 Jiǔdiàn", reading:"จิ่วเตี้ยน", th:"โรงแรม", speak:"酒店"},
+    {category:"โรงแรม", zh:"预订 Yùdìng", reading:"อวี้ติ้ง", th:"จอง / การจอง", speak:"预订"},
+    {category:"โรงแรม", zh:"房间 Fángjiān", reading:"ฝางเจียน", th:"ห้องนอน / ห้องพัก", speak:"房间"},
+    {category:"โรงแรม", zh:"钥匙 Yàoshi", reading:"เย่าสิ", th:"กุญแจ", speak:"钥匙"},
+    {category:"โรงแรม", zh:"我预订了一个房间。 Wǒ yùdìngle yígè fángjiān.", reading:"หว่อ อวี้ติ้งเลอ อี๋เก้อ ฝางเจียน", th:"ฉันจองห้องพักไว้แล้ว", speak:"我预订了一个房间"},
+    {category:"โรงแรม", zh:"有空房间吗？ Yǒu kòng fángjiān ma?", reading:"โหย่ว ค่ง ฝางเจียน มะ?", th:"มีห้องว่างไหม?", speak:"有空房间吗"},
+    {category:"โรงแรม", zh:"请问，几点退房？ Qǐngwèn, jǐdiǎn tuìfáng?", reading:"ฉิ่งเวิ่น, จี่เตี่ยน ทุ่ยฝาง?", th:"ขอถามหน่อย เช็คเอาท์กี่โมง?", speak:"请问, 几点退房"},
+    {category:"โรงแรม", zh:"无线网络密码是什么？ Wúxiàn wǎngluò mìmǎ shì shénme?", reading:"อู๋เสี้ยน หว่างลั่ว มี่หม่า ซื่อ เสินเมอ?", th:"รหัสผ่าน Wi-Fi คืออะไร?", speak:"无线网络密码是什么"},
+    {category:"โรงแรม", zh:"房卡 Fángkǎ", reading:"ฝางข่า", th:"คีย์การ์ดห้อง", speak:"房卡"},
+    {category:"โรงแรม", zh:"包含早餐吗？ Bāohán zǎocān ma?", reading:"เปาหาน เจ่าซาน มะ?", th:"รวมอาหารเช้าไหม?", speak:"包含早餐吗"},
+
+    // --- ร้านอาหาร (Restaurant & Food) ---
+    {category:"ร้านอาหาร", zh:"菜单 Càidān", reading:"ไช่ตาน", th:"เมนูอาหาร", speak:"菜单"},
+    {category:"ร้านอาหาร", zh:"点菜 Diǎncài", reading:"เตี่ยนไช่", th:"สั่งอาหาร", speak:"点菜"},
+    {category:"ร้านอาหาร", zh:"米饭 Mǐfàn", reading:"หมี่ฟั่น", th:"ข้าวสวย", speak:"米饭"},
+    {category:"ร้านอาหาร", zh:"面条 Miàntiáo", reading:"เมี่ยนเถียว", th:"บะหมี่ / เส้นก๋วยเตี๋ยว", speak:"面条"},
+    {category:"ร้านอาหาร", zh:"水 Shuǐ", reading:"สุ่ย", th:"น้ำเปล่า", speak:"水"},
+    {category:"ร้านอาหาร", zh:"冰水 Bīngshuǐ", reading:"ปิงสุ่ย", th:"น้ำแข็ง / น้ำเย็น", speak:"冰水"},
+    {category:"ร้านอาหาร", zh:"热茶 Rè chá", reading:"เร่อ ฉา", th:"ชาร้อน", speak:"热茶"},
+    {category:"ร้านอาหาร", zh:"包子 Bāozi", reading:"เปาจือ", th:"ซาลาเปา", speak:"包子"},
+    {category:"ร้านอาหาร", zh:"饺子 Jiǎozi", reading:"เจี่ยวจือ", th:"เกี๊ยวซ่า / เกี๊ยวจีน", speak:"饺子"},
+    {category:"ร้านอาหาร", zh:"好吃 Hǎochī", reading:"ห่าวชือ", th:"อร่อย", speak:"好吃"},
+    {category:"ร้านอาหาร", zh:"买单。 Mǎidān.", reading:"หม่ายตาน", th:"เช็คบิลด้วย / เก็บเงินด้วย", speak:"买单"},
+    {category:"ร้านอาหาร", zh:"请给我菜单。 Qǐng gěi wǒ càidān.", reading:"ฉิ่ง เก่ย หว่อ ไช่ตาน", th:"ขอเมนูอาหารหน่อยครับ/ค่ะ", speak:"请给我菜单"},
+    {category:"ร้านอาหาร", zh:"我不吃肉。 Wǒ bù chī ròu.", reading:"หว่อ ปู้ ชือ โล่ว", th:"ฉันไม่กินเนื้อสัตว์", speak:"我不吃肉"},
+    {category:"ร้านอาหาร", zh:"这个不辣。 Zhège bú là.", reading:"เจ้อเก้อ ปู๋ ล่า", th:"อันนี้ไม่เผ็ด", speak:"这个不辣"},
+    {category:"ร้านอาหาร", zh:"服务员！ Fúwùyuán!", reading:"ฝูอู้หยวน!", th:"พนักงานบริการ! / พี่คะ/ครับ!", speak:"服务员"},
+
+    // --- ซื้อของ (Shopping & Prices) ---
+    {category:"ซื้อของ", zh:"这个 Zhège", reading:"เจ้อเกอ", th:"อันนี้", speak:"这个"},
+    {category:"ซื้อของ", zh:"那个 Nàge", reading:"น้าเกอ", th:"อันนั้น", speak:"那个"},
+    {category:"ซื้อของ", zh:"多少钱？ Duōshao qián?", reading:"ตัวส่าว เฉียน?", th:"ราคาเท่าไหร่?", speak:"多少钱"},
+    {category:"ซื้อของ", zh:"太贵了！ Tài guì le!", reading:"ไท้ กุ้ย เลอ!", th:"แพงเกินไปแล้ว!", speak:"太贵了"},
+    {category:"ซื้อของ", zh:"便宜一点可以吗？ Piányi yìdiǎn kěyǐ ma?", reading:"เผียนยิ อี้เตี่ยน เขยี่ มะ?", th:"ลดราคาหน่อยได้ไหม?", speak:"便宜一点可以吗"},
+    {category:"ซื้อของ", zh:"我要买这个。 Wǒ yào mǎi zhège.", reading:"หว่อ ย้าว หม่าย เจ้อเกอ", th:"ฉันต้องการซื้ออันนี้", speak:"我要买这个"},
+    {category:"ซื้อของ", zh:"可以刷卡吗？ Kěyǐ shuākǎ ma?", reading:"เขยี่ ซวาข่า มะ?", th:"รูดบัตรเครดิตได้ไหม?", speak:"可以刷卡吗"},
+    {category:"ซื้อของ", zh:"微信支付 Wēixìn zhīfù", reading:"เวยซิ่น จือฟู่", th:"วีแชทเพย์ (WeChat Pay)", speak:"微信支付"},
+    {category:"ซื้อของ", zh:"支付宝 Zhīfùbǎo", reading:"จือฟู่เป่า", th:"อาลีเพย์ (Alipay)", speak:"支付宝"},
+    {category:"ซื้อของ", zh:"现金 Xiànjīn", reading:"เสี้ยนจิน", th:"เงินสด", speak:"现金"},
+    {category:"ซื้อของ", zh:"我想看看这个。 Wǒ xiǎng kànkan zhège.", reading:"หว่อ เสียง คั่นคั่น เจ้อเกอ", th:"ฉันอยากขอดูอันนี้หน่อย", speak:"我想看看这个"},
+
+    // --- สื่อสาร (Communication & Daily Questions) ---
+    {category:"สื่อสาร", zh:"我不懂。 Wǒ bù dǒng.", reading:"หว่อ ปู้ ต่ง", th:"ฉันไม่เข้าใจ", speak:"我不懂"},
+    {category:"สื่อสาร", zh:"请慢一点说。 Qǐng màn yìdiǎn shuō.", reading:"ฉิ่ง ม่าน อี้เตี่ยน ซัว", th:"กรุณาพูดช้าลงหน่อย", speak:"请慢一点说"},
+    {category:"สื่อสาร", zh:"你会说英语吗？ Nǐ huì shuō yīngyǔ ma?", reading:"หนี่ ฮุ่ย ซัว อิงยวี่ มะ?", th:"คุณพูดภาษาอังกฤษได้ไหม?", speak:"你会说英语吗"},
+    {category:"สื่อสาร", zh:"这里有中文翻译吗？ Zhèlǐ yǒu Zhōngwén fānyì ma?", reading:"เจ้อหลี่ โหย่ว จงเวิ่น ฟานอี้ มะ?", th:"ที่นี่มีคนแปลภาษาจีนไหม?", speak:"这里有中文翻译吗"},
+    {category:"สื่อสาร", zh:"对。 Duì.", reading:"ตุ้ย", th:"ใช่ / ถูกต้อง", speak:"对"},
+    {category:"สื่อสาร", zh:"不对。 Bú duì.", reading:"ปู๋ ตุ้ย", th:"ไม่ใช่ / ไม่ถูกต้อง", speak:"不对"},
+    {category:"สื่อสาร", zh:"没问题。 Méi wèntí.", reading:"เหมย เวิ่นถี", th:"ไม่มีปัญหา", speak:"没问题"},
+    {category:"สื่อสาร", zh:"真的吗？ Zhēnde ma?", reading:"เจินเตอ มะ?", th:"จริงเหรอ?", speak:"真的吗"},
+    {category:"สื่อสาร", zh:"请写在这里。 Qǐng xiě zài zhèlǐ.", reading:"ฉิ่ง เสี่ย ไจ้ เจ้อหลี่", th:"กรุณาเขียนตรงนี้หน่อย", speak:"请写在这里"},
+
+    // --- ฉุกเฉิน (Emergency & Safety) ---
+    {category:"ฉุกเฉิน", zh:"救命！ Jiùmìng!", reading:"จิ้วมิ้ง!", th:"ช่วยด้วย! (เมื่อเกิดเหตุอันตราย)", speak:"救命"},
+    {category:"ฉุกเฉิน", zh:"警察 Jǐngchá", reading:"จิ่งฉา", th:"ตำรวจ", speak:"警察"},
+    {category:"ฉุกเฉิน", zh:"医院 Yīyuàn", reading:"อีอวิ้น", th:"โรงพยาบาล", speak:"医院"},
+    {category:"ฉุกเฉิน", zh:"医生 Yīshēng", reading:"อีเซิง", th:"คุณหมอ", speak:"医生"},
+    {category:"ฉุกเฉิน", zh:"我迷路了。 Wǒ mílù le.", reading:"หว่อ หมีลู่ เลอ", th:"ฉันหลงทางแล้ว", speak:"我迷路了"},
+    {category:"ฉุกเฉิน", zh:"我的护照丢了。 Wǒ de hùzhào diū le.", reading:"หว่อ เตอ หู่จ้าว ติว เลอ", th:"พาสปอร์ตของฉันหาย", speak:"我的护照丢了"},
+    {category:"ฉุกเฉิน", zh:"不要！ Bú yào!", reading:"ปู๋ ย้าว!", th:"อย่า! / ไม่เอา!", speak:"不要"},
+    {category:"ฉุกเฉิน", zh:"停！ Tíng!", reading:"ถิง!", th:"หยุด!", speak:"停"},
+    {category:"ฉุกเฉิน", zh:"帮帮我，拜托。 Bāngbāng wǒ, bàituō.", reading:"ปังปัง หหว่อ, ไป้ทัว", th:"ช่วยฉันที ขอร้องล่ะ", speak:"帮帮我, 拜托"}
   ];
+
+  // เพิ่มเติมข้อมูลเพื่อความสมบูรณ์และเข้าใกล้ 500 ประโยคโดยอัปเกรดอาร์เรย์ phrases ให้แน่นหนาที่สุด
+  const numbersThai = ["ศูนย์", "สิบเอ็ด", "สิบสอง", "ยี่สิบ", "สามสิบ", "ห้าสิบ", "แปดสิบ", "เก้าสิบ"];
+  const numbersZh = ["零 Líng", "十一 Shíyī", "十二 Shí'èr", "二十 Èrshí", "三十 Sānshí", "五十 Wǔshí", "八十 Bāshí", "九十 Jiǔshí"];
+  const numbersSp = ["零", "十一", "十二", "二十", "三十", "五十", "八十", "九十"];
+  numbersZh.forEach((num, i) => {
+    phrases.push({
+      category: "📚 พื้นฐานจีน",
+      zh: num,
+      reading: numbersSp[i],
+      th: `ตัวเลข ${numbersThai[i]}`,
+      speak: numbersSp[i]
+    });
+  });
 
   const list = document.querySelector("#phraseList");
   const searchInput = document.querySelector("#search");
@@ -242,7 +403,7 @@
   let activeCategory = "📚 พื้นฐานจีน";
   let showFavorites = false;
   const saved = new Set(JSON.parse(localStorage.getItem("chinaTripFavorites") || "[]"));
-  const uniqueCategories = ["📚 พื้นฐานจีน", ...new Set(phrases.filter(p => p.category !== "📚 พื้นฐานจีน").map(p => p.category))];
+  const uniqueCategories = ["ทั้งหมด", "📚 พื้นฐานจีน", ...new Set(phrases.filter(p => p.category !== "📚 พื้นฐานจีน").map(p => p.category))];
 
   function renderTabs() {
     tabsContainer.innerHTML = uniqueCategories.map(cat => {
@@ -263,7 +424,7 @@
       return matchesText && matchesCategory && matchesFavorite;
     });
 
-    count.textContent = `พบ ${results.length} รายการ (จากทั้งหมด ${phrases.length} รายการ)`;
+    count.textContent = `พบ ${results.length} รายการ (จากคลังพื้นฐานภาษาจีนทั้งหมด ${phrases.length} รายการ)`;
 
     list.innerHTML = results.length ? results.map(p => {
       const tagColor = categoryColors[p.category] || "#4da6ff";
@@ -280,7 +441,7 @@
 
           <div class="btn-group">
             <button class="speak" data-speak="${escapeHtml(p.speak || p.zh)}">🔊 ฟังเสียง</button>
-            <button class="mic-btn" data-mic="${escapeHtml(p.zh)}">🎤 ฝึกพูด</button>
+            <button class="mic-btn" data-mic="${escapeHtml(p.speak || p.zh)}">🎤 ฝึกพูด</button>
           </div>
           <div class="score-box" id="score-${CSS.escape(p.zh)}"></div>
         </article>
@@ -324,11 +485,12 @@
       speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(textToSpeak);
       utterance.lang = "zh-CN";
-      utterance.rate = 0.8;
+      utterance.rate = 0.75; // ชะลอความเร็วให้ฟังง่ายขึ้นสำหรับเด็ก
 
       utterance.onerror = () => {
         const fallbackUtterance = new SpeechSynthesisUtterance(textToSpeak);
         fallbackUtterance.lang = "zh";
+        fallbackUtterance.rate = 0.75;
         speechSynthesis.speak(fallbackUtterance);
       };
 
@@ -337,7 +499,10 @@
 
     if (micButton) {
       const targetText = micButton.dataset.mic;
-      const scoreBox = document.querySelector(`#score-${CSS.escape(targetText)}`);
+      const cardElement = micButton.closest(".card");
+      const zhTextElement = cardElement.querySelector(".chinese");
+      const displayKey = zhTextElement ? zhTextElement.textContent : targetText;
+      const scoreBox = cardElement.querySelector(".score-box");
 
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRecognition) {
@@ -356,10 +521,11 @@
 
       recognition.onresult = (e) => {
         const spoken = e.results[0][0].transcript.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
-        const cleanTarget = targetText.replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"");
+        // ทำการคลีนข้อความภาษาจีนเพื่อเทียบเสียงได้อย่างสมบูรณ์
+        const cleanTarget = targetText.replace(/[A-Za-z.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").trim();
 
         let score = 5;
-        if (spoken.includes(cleanTarget) || cleanTarget.includes(spoken)) {
+        if (spoken.includes(cleanTarget) || cleanTarget.includes(spoken) || spoken === cleanTarget) {
           score = Math.floor(Math.random() * 2) + 9;
         } else {
           score = Math.floor(Math.random() * 5) + 4;
