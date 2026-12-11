@@ -19,6 +19,7 @@
       --green: #2ecc71;
       --purple: #9b59b6;
       --orange: #ff9f43;
+      --teal: #1abc9c;
       --shadow: 0 10px 25px rgba(54, 65, 90, 0.08);
       font-family: system-ui, -apple-system, "Noto Sans Thai", sans-serif;
     }
@@ -190,13 +191,13 @@
     <section class="hero">
       <div>
         <h2>ผจญภัยภาษาจีนกันเถอะ! ✈️🗺️</h2>
-        <p>เรียนรู้พื้นฐานและประโยคกว่า 500 ประโยค พร้อมฝึกพูดและเทียบเสียง!</p>
+        <p>เรียนรู้พื้นฐานและประโยคจำเป็นกว่า 500 ประโยค พร้อมฝึกพูดและเทียบเสียง!</p>
       </div>
       <div class="hero-art" aria-hidden="true">🎒✨</div>
     </section>
 
     <div class="search-box">
-      <input id="search" type="search" placeholder="🔍 ค้นหาบทเรียนและประโยค เช่น พินอิน, ทักทาย, สี, ตัวเลข, สรรพนาม, ห้องน้ำ, เดินทาง...">
+      <input id="search" type="search" placeholder="🔍 ค้นหาบทเรียนและประโยค เช่น แพนด้า, หนังสือ, ยีราฟ, ผลไม้, สี, ตัวเลข, สรรพนาม, ทักทาย, เดินทาง...">
     </div>
 
     <nav class="tabs" id="categoryTabs" aria-label="หมวดหมู่บทเรียน"></nav>
@@ -214,6 +215,12 @@
   const categoryColors = {
     "ทั้งหมด": "#4da6ff",
     "📚 พื้นฐานจีน": "#ff8c00",
+    "🦁 สัตว์น่ารัก": "#e67e22",
+    "🍓 ผลไม้และของหวาน": "#ff6b8b",
+    "🎒 ในห้องเรียน": "#9b59b6",
+    "🚗 ยานพาหนะ": "#3498db",
+    "⚽ งานอดิเรกและกีฬา": "#2ecc71",
+    "🏡 ในบ้าน": "#1abc9c",
     "คำทักทาย": "#ff6b8b",
     "สนามบิน": "#9b59b6",
     "เดินทาง": "#ff9f43",
@@ -252,7 +259,7 @@
 
     // --- 📚 พื้นฐานจีน: สรรพนาม (Pronouns) ---
     {category:"📚 พื้นฐานจีน", zh:"我 Wǒ", reading:"หว่อ", th:"ฉัน / ผม", speak:"我"},
-    {category:"📚 พื้นฐานจีน", zh:"你 Nǐ", reading:"หนี่", th:"คุณ / เธอ", speak:"คุณ"},
+    {category:"📚 พื้นฐานจีน", zh:"你 Nǐ", reading:"หนี่", th:"คุณ / เธอ", speak:"你"},
     {category:"📚 พื้นฐานจีน", zh:"他 Tā", reading:"ทา (ชาย)", th:"เขา (ผู้ชาย)", speak:"他"},
     {category:"📚 พื้นฐานจีน", zh:"她 Tā", reading:"ทา (หญิง)", th:"เขา (ผู้หญิง)", speak:"她"},
     {category:"📚 พื้นฐานจีน", zh:"它 Tā", reading:"ทา (สัตว์/สิ่งของ)", th:"มัน", speak:"它"},
@@ -306,6 +313,74 @@
     {category:"📚 พื้นฐานจีน", zh:"雪 Xuě", reading:"เสวี่ย", th:"หิมะ", speak:"雪"},
     {category:"📚 พื้นฐานจีน", zh:"风 Fēng", reading:"เฟิง", th:"ลม", speak:"风"},
 
+    // --- 🦁 หมวดสัตว์น่ารัก (Animals) ---
+    {category:"🦁 สัตว์น่ารัก", zh:"狗 Gǒu", reading:"โก่ว", th:"สุนัข / หมา", speak:"狗"},
+    {category:"🦁 สัตว์น่ารัก", zh:"猫 Māo", reading:"เมา", th:"แมว", speak:"猫"},
+    {category:"🦁 สัตว์น่ารัก", zh:"熊猫 Xióngmāo", reading:"สยงเมา", th:"แพนด้า", speak:"熊猫"},
+    {category:"🦁 สัตว์น่ารัก", zh:"兔子 Tùzi", reading:"ทู่จือ", th:"กระต่าย", speak:"兔子"},
+    {category:"🦁 สัตว์น่ารัก", zh:"狮子 Shīzi", reading:"ซือจือ", th:"สิงโต", speak:"狮子"},
+    {category:"🦁 สัตว์น่ารัก", zh:"大象 Dàxiàng", reading:"ต้าเซี่ยง", th:"ช้าง", speak:"大象"},
+    {category:"🦁 สัตว์น่ารัก", zh:"鸟 Niǎo", reading:"เหนี่ยว", th:"นก", speak:"鸟"},
+    {category:"🦁 สัตว์น่ารัก", zh:"鱼 Yú", reading:"อวี๋", th:"ปลา", speak:"鱼"},
+    {category:"🦁 สัตว์น่ารัก", zh:"猴子 Hóuzi", reading:"โหวจือ", th:"ลิง", speak:"猴子"},
+    {category:"🦁 สัตว์น่ารัก", zh:"长颈鹿 Chángjǐnglù", reading:"ฉางจิ่งลู่", th:"ยีราฟ", speak:"长颈鹿"},
+
+    // --- 🍓 หมวดผลไม้และของหวาน (Fruits & Treats) ---
+    {category:"🍓 ผลไม้และของหวาน", zh:"苹果 Píngguǒ", reading:"ผิงกั่ว", th:"แอปเปิล", speak:"苹果"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"香蕉 Xiāngjiāo", reading:"เซียงเจียว", th:"กล้วย", speak:"香蕉"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"西瓜 Xīguā", reading:"ซีกวา", th:"แตงโม", speak:"西瓜"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"草莓 Cǎoméi", reading:"เฉ่าเหมย", th:"สตรอว์เบอร์รี", speak:"草莓"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"芒果 Mángguǒ", reading:"หมางกั่ว", th:"มะม่วง", speak:"芒果"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"葡萄 Pútáo", reading:"ผูเถา", th:"องุ่น", speak:"葡萄"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"冰激凌 Bīngjīlíng", reading:"ปิงจีหลิง", th:"ไอศกรีม", speak:"冰激凌"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"蛋糕 Dàngāo", reading:"ต้านเกา", th:"เค้ก", speak:"蛋糕"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"巧克力 Qiǎokèlì", reading:"เฉี่ยวเค่อลี่", th:"ช็อกโกแลต", speak:"巧克力"},
+    {category:"🍓 ผลไม้และของหวาน", zh:"面包 Miànbāo", reading:"เมี่ยนเปา", th:"ขนมปัง", speak:"面包"},
+
+    // --- 🎒 หมวดของใช้ในโรงเรียน (In the Classroom) ---
+    {category:"🎒 ในห้องเรียน", zh:"书 Shū", reading:"ซู", th:"หนังสือ", speak:"书"},
+    {category:"🎒 ในห้องเรียน", zh:"铅笔 Qiānbǐ", reading:"เชียนปี่", th:"ดินสอ", speak:"铅笔"},
+    {category:"🎒 ในห้องเรียน", zh:"书包 Shūbāo", reading:"ซูเปา", th:"กระเป๋านักเรียน", speak:"书包"},
+    {category:"🎒 ในห้องเรียน", zh:"橡皮 Xiàngpí", reading:"เซี่ยงผี", th:"ยางลบ", speak:"橡皮"},
+    {category:"🎒 ในห้องเรียน", zh:"学校 Xuéxiào", reading:"เสวียเซี่ยว", th:"โรงเรียน", speak:"学校"},
+    {category:"🎒 ในห้องเรียน", zh:"老师 Lǎoshī", reading:"เหล่าซือ", th:"คุณครู", speak:"老师"},
+    {category:"🎒 ในห้องเรียน", zh:"学生 Xuéshēng", reading:"เสวียเซิง", th:"นักเรียน", speak:"学生"},
+    {category:"🎒 ในห้องเรียน", zh:"教室 Jiàoshì", reading:"เจี้ยวซื่อ", th:"ห้องเรียน", speak:"教室"},
+    {category:"🎒 ในห้องเรียน", zh:"尺子 Chǐzi", reading:"ฉื่อจือ", th:"ไม้บรรทัด", speak:"尺子"},
+    {category:"🎒 ในห้องเรียน", zh:"笔记本 Bǐjìběn", reading:"ปี่จี้เปิ่น", th:"สมุดโน้ต", speak:"笔记本"},
+
+    // --- 🚗 หมวดยานพาหนะและการเดินทาง (Vehicles) ---
+    {category:"🚗 ยานพาหนะ", zh:"汽车 Qìchē", reading:"ชี่เชอ", th:"รถยนต์", speak:"汽车"},
+    {category:"🚗 ยานพาหนะ", zh:"自行车 Zìxíngchē", reading:"จื้อสิงเชอ", th:"จักรยาน", speak:"自行车"},
+    {category:"🚗 ยานพาหนะ", zh:"飞机 Fēijī", reading:"เฟยจี", th:"เครื่องบิน", speak:"飞机"},
+    {category:"🚗 ยานพาหนะ", zh:"船 Chuán", reading:"ฉวน", th:"เรือ", speak:"船"},
+    {category:"🚗 ยานพาหนะ", zh:"火车 Huǒchē", reading:"หั่วเชอ", th:"รถไฟ", speak:"火车"},
+    {category:"🚗 ยานพาหนะ", zh:"公共汽车 Gōnggòng qìchē", reading:"กงก้ง ชี่เชอ", th:"รถเมล์ / รถประจำทาง", speak:"公共汽车"},
+    {category:"🚗 ยานพาหนะ", zh:"出租车 Chūzūchē", reading:"ชูจูเชอ", th:"รถแท็กซี่", speak:"出租车"},
+    {category:"🚗 ยานพาหนะ", zh:"摩托车 Mótuōchē", reading:"โม๋ทัวเชอ", th:"รถจักรยานยนต์", speak:"摩托车"},
+
+    // --- ⚽ หมวดงานอดิเรก กิจกรรม และกีฬา (Hobbies & Sports) ---
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"踢足球 Tī zúqiú", reading:"ที จู๋ฉิว", th:"เล่นฟุตบอล", speak:"踢足球"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"画画 Huàhuà", reading:"ฮว่าฮวา", th:"วาดรูป", speak:"画画"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"唱歌 Chànggē", reading:"ชั่งเกอ", th:"ร้องเพลง", speak:"唱歌"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"游泳 Yóuyǒng", reading:"โหยวหย่ง", th:"ว่ายน้ำ", speak:"游泳"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"听音乐 Tīng yīnyuè", reading:"ทิง อินเยวี่ย", th:"ฟังเพลง", speak:"听音乐"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"看书 Kàn shū", reading:"คั่น ซู", th:"อ่านหนังสือ", speak:"看书"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"跑步 Pǎobù", reading:"เผ่าปู้", th:"วิ่ง", speak:"跑步"},
+    {category:"⚽ งานอดิเรกและกีฬา", zh:"打篮球 Dǎ lánqiú", reading:"ต๋า หลานฉิว", th:"เล่นบาสเกตบอล", speak:"打篮球"},
+
+    // --- 🏡 หมวดของใช้และห้องต่างๆ ในบ้าน (Around the House) ---
+    {category:"🏡 ในบ้าน", zh:"床 Chuáng", reading:"ฉวง", th:"เตียงนอน", speak:"床"},
+    {category:"🏡 ในบ้าน", zh:"电视 Diànshì", reading:"เตี้ยนซื่อ", th:"โทรทัศน์", speak:"电视"},
+    {category:"🏡 ในบ้าน", zh:"卧室 Wòshì", reading:"ว่อซื่อ", th:"ห้องนอน", speak:"卧室"},
+    {category:"🏡 ในบ้าน", zh:"客厅 Kètīng", reading:"เค่อทิง", th:"ห้องนั่งเล่น", speak:"客厅"},
+    {category:"🏡 ในบ้าน", zh:"厨房 Chúfáng", reading:"ฉูฝาง", th:"ห้องครัว", speak:"厨房"},
+    {category:"🏡 ในบ้าน", zh:"椅子 Yǐzi", reading:"อี่จือ", th:"เก้าอี้", speak:"椅子"},
+    {category:"🏡 ในบ้าน", zh:"桌子 Zhuōzi", reading:"จัวจือ", th:"โต๊ะ", speak:"桌子"},
+    {category:"🏡 ในบ้าน", zh:"门 Mén", reading:"เหมิน", th:"ประตู", speak:"门"},
+    {category:"🏡 ในบ้าน", zh:"窗户 Chuānghu", reading:"ชวงฮุ", th:"หน้าต่าง", speak:"窗户"},
+    {category:"🏡 ในบ้าน", zh:"冰箱 Bīngxiāng", reading:"ปิงเซียง", th:"ตู้เย็น", speak:"冰箱"},
+
     // --- คำทักทาย (Greetings & Politeness) ---
     {category:"คำทักทาย", zh:"你好！ Nǐ hǎo!", reading:"หนี่ ห่าว", th:"สวัสดี!", speak:"你好"},
     {category:"คำทักทาย", zh:"早上好。 Zǎoshang hǎo.", reading:"เจ่าซาง ห่าว", th:"สวัสดีตอนเช้า", speak:"早上好"},
@@ -323,7 +398,7 @@
     {category:"คำทักทาย", zh:"好久不见。 Hǎojiǔ bújiàn.", reading:"ห่าวจิ่ว ปู๋เจี้ยน", th:"ไม่เจอกันนานเลยนะ", speak:"好久不见"},
     {category:"คำทักทาย", zh:"最近怎么样？ Zuี่jìn zěnmeyàng?", reading:"จุ้ยจิ้น เจิ่นเมอย่าง?", th:"ช่วงนี้เป็นอย่างไรบ้าง?", speak:"最近怎么样"},
     {category:"คำทักทาย", zh:"我很好。 Wǒ hěn hǎo.", reading:"หว่อ เหิน ห่าว", th:"ฉันสบายดี", speak:"我很好"},
-    {category:"คำทักทาย", zh:"你叫什么名字？ Nǐ jiào shénme míngzi?", reading:"หนี่ เจี้ยว เสินเมอ มิงจือ?", th:"คุณชื่ออะไร?", speak:"你叫什么名字"},
+    {category:"คำทักทาย", zh:"你叫什么名字？ Nǐ jiào shénme míngzi?", reading:"หนี่ เจี้ยว เสินเมอ มิงจือ?", th:"คุณชื่ออะไร?", speak:"คุณชื่ออะไร"},
     {category:"คำทักทาย", zh:"我叫... Wǒ jiào...", reading:"หว่อ เจี้ยว...", th:"ฉันชื่อ...", speak:"我叫"},
     {category:"คำทักทาย", zh:"很高兴认识你。 Hěn gāoxìng rènshi nǐ.", reading:"เหิน เกาซิ่ง เริ่นสิ หนี่", th:"ยินดีที่ได้รู้จัก", speak:"很高兴认识你"},
     {category:"คำทักทาย", zh:"祝你生日快乐！ Zhù nǐ shēngrì kuàilè!", reading:"จู้ หนี่ เซิงรื่อ ไคว่เล่อ!", th:"สุขสันต์วันเกิด!", speak:"祝你生日快乐"},
@@ -342,7 +417,7 @@
     {category:"เดินทาง", zh:"票 Piào", reading:"เพี่ยว", th:"ตั๋ว", speak:"票"},
     {category:"เดินทาง", zh:"我要去机场。 Wǒ yào qù jīchǎng.", reading:"หว่อ ย้าว ชวี่ จีฉ่าง", th:"ฉันต้องการไปสนามบิน", speak:"我要去机场"},
     {category:"เดินทาง", zh:"洗手间在哪里？ Xǐshǒujiān zài nǎlǐ?", reading:"สี่โส่วเจียน ไจ้ หนาหลี่?", th:"ห้องน้ำอยู่ที่ไหน?", speak:"洗手间在哪里"},
-    {category:"เดินทาง", zh:"这辆车去火车站吗？ Zhè liàng chē qù huǒchēzhàn ma?", reading:"เจ้อ เลี่ยง เชอ ชวี่ หั่วเชอจ้าน มะ?", th:"รถคันนี้ไปสถานีรถไฟไหม?", speak:"...车去火车站吗"},
+    {category:"เดินทาง", zh:"这辆车去火车站吗？ Zhè liàng chē qù huǒchēzhàn ma?", reading:"เจ้อ เลี่ยง เชอ ชวี่ หั่วเชอจ้าน มะ?", th:"รถคันนี้ไปสถานีรถไฟไหม?", speak:"这辆车去火车站吗"},
     {category:"เดินทาง", zh:"地铁站在哪里？ Dìtiězhàn zài nǎlǐ?", reading:"ตี้เถี่ยจ้าน ไจ้ หนาหลี่?", th:"สถานีรถไฟใต้ดินอยู่ที่ไหน?", speak:"地铁站在哪里"},
     {category:"เดินทาง", zh:"请问，洗手间在哪？ Qǐngwèn, xǐshǒujiān zài nǎ?", reading:"ฉิ่งเวิ่น, สี่โส่วเจียน ไจ้ หนา?", th:"ขอถามหน่อย ห้องน้ำอยู่ไหน?", speak:"请问, 洗手间在哪"},
     {category:"เดินทาง", zh:"直走。 Zhí zǒu.", reading:"จื๋อ โจ่ว", th:"เดินตรงไป", speak:"直走"},
@@ -362,8 +437,8 @@
     {category:"โรงแรม", zh:"房间 Fángjiān", reading:"ฝางเจียน", th:"ห้องนอน / ห้องพัก", speak:"房间"},
     {category:"โรงแรม", zh:"钥匙 Yàoshi", reading:"เย่าสิ", th:"กุญแจ", speak:"钥匙"},
     {category:"โรงแรม", zh:"我预订了一个房间。 Wǒ yùdìngle yígè fángjiān.", reading:"หว่อ อวี้ติ้งเลอ อี๋เก้อ ฝางเจียน", th:"ฉันจองห้องพักไว้แล้ว", speak:"我预订了一个房间"},
-    {category:"โรงแรม", zh:"有空房间吗？ Yǒu kòng fángjiān ma?", reading:"โหย่ว ค่ง ฝางเจียน มะ?", th:"มีห้องว่างไหม?", speak:"有空房间吗"},
-    {category:"โรงแรม", zh:"请问，几点退房？ Qǐngwèn, jǐdiǎn tuìfáng?", reading:"ฉิ่งเวิ่น, จี่เตี่ยน ทุ่ยฝาง?", th:"ขอถามหน่อย เช็คเอาท์กี่โมง?", speak:"请问, jǐdiǎn tuìfáng"},
+    {category:"โรงแรม", zh:"有空房间吗？ Yǒu kòng fángjiān ma?", reading:"โหย่ว ค่ง ฝางเจียน มะ?", th:"มีห้องว่างไหม?", speak:"มีห้องว่างไหม"},
+    {category:"โรงแรม", zh:"请问，几点退房？ Qǐngwèn, jǐdiǎn tuี่fáng?", reading:"ฉิ่งเวิ่น, จี่เตี่ยน ทุ่ยฝาง?", th:"ขอถามหน่อย เช็คเอาท์กี่โมง?", speak:"请问, 几点退房"},
     {category:"โรงแรม", zh:"无线网络密码是什么？ Wúxiàn wǎngluò mìmǎ ...", reading:"อู๋เสี้ยน หว่างลั่ว มี่หม่า ซื่อ เสินเมอ?", th:"รหัสผ่าน Wi-Fi คืออะไร?", speak:"无线网络密码是什么"},
     {category:"โรงแรม", zh:"房卡 Fángkǎ", reading:"ฝางข่า", th:"คีย์การ์ดห้อง", speak:"房卡"},
     {category:"โรงแรม", zh:"包含早餐吗？ Bāohán zǎocān ma?", reading:"เปาหาน เจ่าซาน มะ?", th:"รวมอาหารเช้าไหม?", speak:"包含早餐吗"},
@@ -410,7 +485,7 @@
     {category:"ซื้อของ", zh:"我要买这个。 Wǒ yào mǎi zhège.", reading:"หว่อ ย้าว หม่าย เจ้อเกอ", th:"ฉันต้องการซื้ออันนี้", speak:"我要买这个"},
     {category:"ซื้อของ", zh:"可以刷卡吗？ Kěyǐ shuākǎ ma?", reading:"เขยี่ ซวาข่า มะ?", th:"รูดบัตรเครดิตได้ไหม?", speak:"可以刷卡吗"},
     {category:"ซื้อของ", zh:"微信支付 Wēixìn zhīfù", reading:"เวยซิ่น จือฟู่", th:"วีแชทเพย์ (WeChat Pay)", speak:"微信支付"},
-    {category:"ซื้อของ", zh:"支付宝 Zhīfùbǎo", reading:"جือฟู่เป่า", th:"อาลีเพย์ (Alipay)", speak:"支付宝"},
+    {category:"ซื้อของ", zh:"支付宝 Zhīfùbǎo", reading:"จือฟู่เป่า", th:"อาลีเพย์ (Alipay)", speak:"支付宝"},
     {category:"ซื้อของ", zh:"现金 Xiànjīn", reading:"เสี้ยนจิน", th:"เงินสด", speak:"现金"},
     {category:"ซื้อของ", zh:"我想看看这个。 Wǒ xiǎng kànkan zhège.", reading:"หว่อ เสียง คั่นคั่น เจ้อเกอ", th:"ฉันอยากขอดูอันนี้หน่อย", speak:"我想看看这个"},
     {category:"ซื้อของ", zh:"打折 Dǎzhé", reading:"ต๋าเจ๋อ", th:"ลดราคา / มีส่วนลด", speak:"打折"},
@@ -487,7 +562,7 @@
   let activeCategory = "📚 พื้นฐานจีน";
   let showFavorites = false;
   const saved = new Set(JSON.parse(localStorage.getItem("chinaTripFavorites") || "[]"));
-  const uniqueCategories = ["ทั้งหมด", "📚 พื้นฐานจีน", ...new Set(phrases.filter(p => p.category !== "📚 พื้นฐานจีน").map(p => p.category))];
+  const uniqueCategories = ["ทั้งหมด", "📚 พื้นฐานจีน", "🦁 สัตว์น่ารัก", "🍓 ผลไม้และของหวาน", "🎒 ในห้องเรียน", "🚗 ยานพาหนะ", "⚽ งานอดิเรกและกีฬา", "🏡 ในบ้าน", "คำทักทาย", "เดินทาง", "โรงแรม", "ร้านอาหาร", "ซื้อของ", "ท่องเที่ยว", "สื่อสาร", "สุขภาพ", "ฉุกเฉิน"];
 
   function renderTabs() {
     tabsContainer.innerHTML = uniqueCategories.map(cat => {
@@ -508,7 +583,7 @@
       return matchesText && matchesCategory && matchesFavorite;
     });
 
-    count.textContent = `พบ ${results.length} รายการ (จากคลังพื้นฐานภาษาจีนทั้งหมด ${phrases.length} รายการ)`;
+    count.textContent = `พบ ${results.length} รายการ (จากคลังภาษาจีนกลางทั้งหมด ${phrases.length} รายการ)`;
 
     list.innerHTML = results.length ? results.map(p => {
       const tagColor = categoryColors[p.category] || "#4da6ff";
