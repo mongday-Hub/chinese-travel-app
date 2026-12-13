@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff7df">
+  <meta name="description" content="เรียนคำศัพท์และประโยคภาษาจีนพร้อมฟังเสียงและฝึกพูด">
+  <link rel="manifest" href="./manifest.json">
+  <title>Chinese Talk 🐼🚀</title>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --ink:#2b3a4a; --muted:#6b7c93; --yellow:#ffcc00;
+      --pink:#ff6b8b; --shadow:0 10px 25px rgba(54,65,90,.08);
+      font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif
+    }
+    *{box-sizing:border-box}
+    body{margin:0;color:var(--ink);background:linear-gradient(135deg,#fff9e6,#eefcff);min-height:100vh;padding-bottom:40px}
+    button,input{font:inherit}button{cursor:pointer}
+    .wrap{width:min(1200px,100% - 24px);margin:auto}
+    header{padding:24px 0 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .mascot{width:64px;height:64px;display:grid;place-items:center;background:var(--yellow);border-radius:24px;font-size:38px;box-shadow:0 6px 0 #d9aa00;animation:bounce 2s infinite ease-in-out}
+    @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+    h1{margin:0;font-size:clamp(24px,5vw,36px);color:#222;text-shadow:2px 2px 0 white}
+    .subtitle{color:var(--muted);margin-top:4px;font-weight:600}
+    .pill{border:0;border-radius:999px;padding:12px 20px;background:#fff;box-shadow:var(--shadow);color:var(--ink);font-weight:800}
+    .hero{background:linear-gradient(120deg,#ff8da1,#ffa857);color:white;border-radius:28px;padding:24px;box-shadow:0 12px 30px rgba(255,107,139,.25);display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;margin-bottom:20px;border:4px solid white}
+    .hero h2{margin:0 0 8px;font-size:clamp(20px,4vw,28px)}
+    .hero p{margin:0;font-weight:500}.hero-art{font-size:52px}
+    .search-box{margin-bottom:18px}
+    input[type=search]{width:100%;padding:16px 20px;border:3px solid #ffe066;border-radius:20px;background:white;color:var(--ink);outline:none;font-size:16px;font-weight:600;box-shadow:var(--shadow)}
+    input[type=search]:focus{border-color:var(--pink)}
+    .tabs{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 14px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+    .tabs::-webkit-scrollbar{height:6px}.tabs::-webkit-scrollbar-thumb{background:#ffd080;border-radius:10px}
+    .tab-btn{white-space:nowrap;border:0;border-radius:16px;padding:10px 18px;font-weight:800;font-size:15px;color:white;box-shadow:0 4px 12px #0001;transition:transform .15s}
+    .tab-btn:hover{transform:translateY(-2px)}.tab-btn.active{box-shadow:inset 0 4px 0 #0003,0 4px 12px #0002}
+    .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 4px 16px;color:var(--muted);font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .card{background:white;border-radius:24px;padding:20px;box-shadow:var(--shadow);border:3px solid #f0f4f8;transition:transform .15s,border-color .15s;position:relative;overflow:hidden}
+    .card:hover{transform:translateY(-3px);border-color:#ffe066}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .category-tag{display:inline-block;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;color:white}
+    .favorite{border:0;background:#fff4f4;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-size:18px}
+    .chinese{font-size:clamp(24px,4.5vw,32px);font-weight:900;line-height:1.35;margin:14px 0 6px;color:#1a2530}
+    .reading{color:#8e44ad;font-weight:800;font-size:16px}
+    .translation{margin-top:8px;color:var(--muted);font-weight:700;font-size:15px}
+    .btn-group{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+    .speak,.mic-btn{border:0;border-radius:16px;padding:12px;font-weight:900;font-size:15px;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:0 4px 0 #0001}
+    .speak{background:#fff3cd;color:#856404}.mic-btn{background:#d4edda;color:#155724}
+    .mic-btn.recording{background:#f8d7da;color:#721c24;animation:pulse 1.2s infinite}
+    @keyframes pulse{50%{transform:scale(.97);opacity:.8}}
+    .score-box{margin-top:10px;background:#f8f9fa;border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:14px;color:var(--muted);display:none}
+    .score-box.show{display:block}
+    .empty{grid-column:1/-1;text-align:center;padding:45px;background:white;border-radius:24px;color:var(--muted);font-size:18px;font-weight:700}
+    footer{color:var(--muted);text-align:center;margin-top:30px;font-weight:600}
+    @media(max-width:680px){.wrap{width:min(100% - 16px,500px)}.hero{padding:18px}.grid{grid-template-columns:1fr;gap:12px}.card{padding:16px}.btn-group{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mascot" aria-hidden="true">🐼</div>
+      <div>
+        <h1>Chinese Talk</h1>
+        <div class="subtitle">เรียนจีนสนุก ๆ ฟังเสียงและฝึกพูด 🌟</div>
+      </div>
+    </div>
+    <button class="pill" id="installBtn" hidden>📲 ติดตั้งแอป</button>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h2>ผจญภัยภาษาจีนกันเถอะ! ✈️🗺️</h2>
+      <p>เรียนคำศัพท์และประโยคภาษาจีน พร้อมฟังเสียงและฝึกพูด</p>
+    </div>
+    <div class="hero-art" aria-hidden="true">🎒✨</div>
+  </section>
+
+  <div class="search-box">
+    <input id="search" type="search" placeholder="🔎 ค้นหาคำศัพท์ เช่น พินอิน แพนด้า หนังสือ สวัสดี">
+  </div>
+
+  <nav class="tabs" id="categoryTabs" aria-label="หมวดหมู่บทเรียน"></nav>
+
+  <div class="meta">
+    <span id="resultCount">กำลังโหลดข้อมูล…</span>
+    <button class="pill" id="favoritesOnly">♡ บทเรียนโปรด</button>
+  </div>
+
+  <section class="grid" id="phraseList" aria-live="polite"></section>
+  <footer>คำอ่านไทยช่วยประมาณเสียงเท่านั้น • คุณภาพเสียงขึ้นกับอุปกรณ์และเบราว์เซอร์ 🎈</footer>
+</main>
+
+<script>
+  const categoryColors = {
+    "ทั้งหมด":"#4da6ff",
+    "📚 พื้นฐานจีน":"#ff8c00",
+    "🦁 สัตว์น่ารัก":"#e67e22",
+    "🍓 ผลไม้และอาหาร":"#ff6b8b",
+    "🎒 โรงเรียน":"#9b59b6",
+    "🏡 บ้านและครอบครัว":"#1abc9c",
+    "🗣️ ประโยคใช้บ่อย":"#16a085"
+  };
+
+  // รูปแบบข้อมูล: หมวด, ตัวอักษรจีน, พินอิน/คำอ่าน, ความหมายไทย, ข้อความสำหรับอ่านเสียง
+  const rows = [
+    ["📚 พื้นฐานจีน","拼音","pīnyīn","พินอิน คือระบบเขียนเสียงภาษาจีนด้วยอักษรละติน","拼音"],
+    ["📚 พื้นฐานจีน","声母","shēngmǔ","พยัญชนะต้นของพยางค์","声母"],
+    ["📚 พื้นฐานจีน","韵母","yùnmǔ","เสียงสระหรือส่วนท้ายของพยางค์","韵母"],
+    ["📚 พื้นฐานจีน","第一声","dì yī shēng","เสียงที่ 1 สูงราบ เช่น mā","第一声"],
+    ["📚 พื้นฐานจีน","第二声","dì èr shēng","เสียงที่ 2 ไต่ขึ้น เช่น má","第二声"],
+    ["📚 พื้นฐานจีน","第三声","dì sān shēng","เสียงที่ 3 ต่ำแล้ววกขึ้น เช่น mǎ","第三声"],
+    ["📚 พื้นฐานจีน","第四声","dì sì shēng","เสียงที่ 4 ตกลง เช่น mà","第四声"],
+    ["📚 พื้นฐานจีน","轻声","qīngshēng","เสียงเบา เช่น 子 ใน 桌子","轻声"],
+    ["📚 พื้นฐานจีน","吗","ma","เติมท้ายประโยคเพื่อทำคำถามใช่หรือไม่","吗"],
+    ["📚 พื้นฐานจีน","不","bù / bú","คำปฏิเสธ มักเปลี่ยนเสียงเป็น bú ก่อนเสียงที่ 4","不"],
+    ["📚 พื้นฐานจีน","没","méi","ใช้ปฏิเสธการมีหรือเหตุการณ์ที่ยังไม่เกิด","没"],
+    ["📚 พื้นฐานจีน","的","de","ใช้แสดงความเป็นเจ้าของ เช่น 我的书","我的书"],
+    ["📚 พื้นฐานจีน","是","shì","แปลว่า เป็น หรือ คือ","是"],
+    ["📚 พื้นฐานจีน","有","yǒu","แปลว่า มี","有"],
+    ["📚 พื้นฐานจีน","请","qǐng","กรุณา หรือ เชิญ ใช้เพิ่มความสุภาพ","请"],
+    ["📚 พื้นฐานจีน","我","wǒ","ฉัน / ผม","我"],
+    ["📚 พื้นฐานจีน","你","nǐ","คุณ / เธอ","你"],
+    ["📚 พื้นฐานจีน","他","tā","เขา (ผู้ชาย)","他"],
+    ["📚 พื้นฐานจีน","她","tā","เขา (ผู้หญิง)","她"],
+    ["📚 พื้นฐานจีน","我们","wǒmen","พวกเรา","我们"],
+    ["📚 พื้นฐานจีน","你们","nǐmen","พวกคุณ","你们"],
+    ["📚 พื้นฐานจีน","一","yī","หนึ่ง","一"],
+    ["📚 พื้นฐานจีน","二","èr","สอง","二"],
+    ["📚 พื้นฐานจีน","三","sān","สาม","三"],
+    ["📚 พื้นฐานจีน","四","sì","สี่","四"],
+    ["📚 พื้นฐานจีน","五","wǔ","ห้า","五"],
+    ["📚 พื้นฐานจีน","六","liù","หก","六"],
+    ["📚 พื้นฐานจีน","七","qī","เจ็ด","七"],
+    ["📚 พื้นฐานจีน","八","bā","แปด","八"],
+    ["📚 พื้นฐานจีน","九","jiǔ","เก้า","九"],
+    ["📚 พื้นฐานจีน","十","shí","สิบ","十"],
+    ["📚 พื้นฐานจีน","百","bǎi","ร้อย","百"],
+    ["📚 พื้นฐานจีน","千","qiān","พัน","千"],
+    ["📚 พื้นฐานจีน","万","wàn","หมื่น","万"],
+    ["📚 พื้นฐานจีน","红色","hóngsè","สีแดง","红色"],
+    ["📚 พื้นฐานจีน","蓝色","lánsè","สีน้ำเงิน / สีฟ้า","蓝色"],
+    ["📚 พื้นฐานจีน","黄色","huángsè","สีเหลือง","黄色"],
+    ["📚 พื้นฐานจีน","绿色","lǜsè","สีเขียว","绿色"],
+    ["📚 พื้นฐานจีน","黑色","hēisè","สีดำ","黑色"],
+    ["📚 พื้นฐานจีน","白色","báisè","สีขาว","白色"],
+    ["📚 พื้นฐานจีน","星期一","xīngqīyī","วันจันทร์","星期一"],
+    ["📚 พื้นฐานจีน","星期二","xīngqī'èr","วันอังคาร","星期二"],
+    ["📚 พื้นฐานจีน","星期三","xīngqīsān","วันพุธ","星期三"],
+    ["📚 พื้นฐานจีน","星期四","xīngqīsì","วันพฤหัสบดี","星期四"],
+    ["📚 พื้นฐานจีน","星期五","xīngqīwǔ","วันศุกร์","星期五"],
+    ["📚 พื้นฐานจีน","星期六","xīngqīliù","วันเสาร์","星期六"],
+    ["📚 พื้นฐานจีน","星期天","xīngqītiān","วันอาทิตย์","星期天"],
+    ["📚 พื้นฐานจีน","爸爸","bàba","พ่อ","爸爸"],
+    ["📚 พื้นฐานจีน","妈妈","māma","แม่","妈妈"],
+    ["📚 พื้นฐานจีน","哥哥","gēge","พี่ชาย","哥哥"],
+    ["📚 พื้นฐานจีน","姐姐","jiějie","พี่สาว","姐姐"],
+    ["📚 พื้นฐานจีน","弟弟","dìdi","น้องชาย","弟弟"],
+    ["📚 พื้นฐานจีน","妹妹","mèimei","น้องสาว","妹妹"],
+    ["📚 พื้นฐานจีน","眼睛","yǎnjing","ดวงตา","眼睛"],
+    ["📚 พื้นฐานจีน","鼻子","bízi","จมูก","鼻子"],
+    ["📚 พื้นฐานจีน","嘴巴","zuǐba","ปาก","嘴巴"],
+    ["📚 พื้นฐานจีน","耳朵","ěrduo","หู","耳朵"],
+    ["📚 พื้นฐานจีน","手","shǒu","มือ","手"],
+    ["📚 พื้นฐานจีน","脚","jiǎo","เท้า","脚"],
+    ["📚 พื้นฐานจีน","天气","tiānqì","สภาพอากาศ","天气"],
+    ["📚 พื้นฐานจีน","热","rè","ร้อน","热"],
+    ["📚 พื้นฐานจีน","冷","lěng","หนาว","冷"],
+    ["📚 พื้นฐานจีน","雨","yǔ","ฝน","雨"],
+    ["📚 พื้นฐานจีน","狗","gǒu","สุนัข","狗"],
+    ["📚 พื้นฐานจีน","猫","māo","แมว","猫"],
+    ["📚 พื้นฐานจีน","熊猫","xióngmāo","แพนด้า","熊猫"],
+    ["📚 พื้นฐานจีน","兔子","tùzi","กระต่าย","兔子"],
+    ["📚 พื้นฐานจีน","狮子","shīzi","สิงโต","狮子"],
+    ["📚 พื้นฐานจีน","大象","dàxiàng","ช้าง","大象"],
+    ["📚 พื้นฐานจีน","鸟","niǎo","นก","鸟"],
+    ["📚 พื้นฐานจีน","鱼","yú","ปลา","鱼"],
+    ["📚 พื้นฐานจีน","猴子","hóuzi","ลิง","猴子"],
+    ["📚 พื้นฐานจีน","长颈鹿","chángjǐnglù","ยีราฟ","长颈鹿"],
+    ["🍓 ผลไม้และอาหาร","苹果","píngguǒ","แอปเปิล","苹果"],
+    ["🍓 ผลไม้และอาหาร","香蕉","xiāngjiāo","กล้วย","香蕉"],
+    ["🍓 ผลไม้และอาหาร","西瓜","xīguā","แตงโม","西瓜"],
+    ["🍓 ผลไม้และอาหาร","草莓","cǎoméi","สตรอว์เบอร์รี","草莓"],
+    ["🍓 ผลไม้และอาหาร","芒果","mángguǒ","มะม่วง","芒果"],
+    ["🍓 ผลไม้และอาหาร","葡萄","pútáo","องุ่น","葡萄"],
+    ["🍓 ผลไม้และอาหาร","冰激凌","bīngqílín","ไอศกรีม","冰激凌"],
+    ["🍓 ผลไม้และอาหาร","蛋糕","dàngāo","เค้ก","蛋糕"],
+    ["🍓 ผลไม้และอาหาร","巧克力","qiǎokèlì","ช็อกโกแลต","巧克力"],
+    ["🍓 ผลไม้และอาหาร","面包","miànbāo","ขนมปัง","面包"],
+    ["🍓 ผลไม้และอาหาร","米饭","mǐfàn","ข้าวสวย","米饭"],
+    ["🍓 ผลไม้และอาหาร","面条","miàntiáo","บะหมี่","面条"],
+    ["🍓 ผลไม้และอาหาร","鸡蛋","jīdàn","ไข่ไก่","鸡蛋"],
+    ["🍓 ผลไม้และอาหาร","水","shuǐ","น้ำ","水"],
+    ["🍓 ผลไม้และอาหาร","茶","chá","ชา","茶"],
+    ["🍓 ผลไม้และอาหาร","牛奶","niúnǎi","นม","牛奶"],
+    ["🎒 โรงเรียน","书","shū","หนังสือ","书"],
+    ["🎒 โรงเรียน","铅笔","qiānbǐ","ดินสอ","铅笔"],
+    ["🎒 โรงเรียน","书包","shūbāo","กระเป๋านักเรียน","书包"],
+    ["🎒 โรงเรียน","橡皮","xiàngpí","ยางลบ","橡皮"],
+    ["🎒 โรงเรียน","学校","xuéxiào","โรงเรียน","学校"],
+    ["🎒 โรงเรียน","老师","lǎoshī","คุณครู","老师"],
+    ["🎒 โรงเรียน","学生","xuésheng","นักเรียน","学生"],
+    ["🎒 โรงเรียน","教室","jiàoshì","ห้องเรียน","教室"],
+    ["🎒 โรงเรียน","尺子","chǐzi","ไม้บรรทัด","尺子"],
+    ["🏡 บ้านและครอบครัว","床","chuáng","เตียง","床"],
+    ["🏡 บ้านและครอบครัว","电视","diànshì","โทรทัศน์","电视"],
+    ["🏡 บ้านและครอบครัว","卧室","wòshì","ห้องนอน","卧室"],
+    ["🏡 บ้านและครอบครัว","客厅","kètīng","ห้องนั่งเล่น","客厅"],
+    ["🏡 บ้านและครอบครัว","厨房","chúfáng","ห้องครัว","厨房"],
+    ["🏡 บ้านและครอบครัว","椅子","yǐzi","เก้าอี้","椅子"],
+    ["🏡 บ้านและครอบครัว","桌子","zhuōzi","โต๊ะ","桌子"],
+    ["🏡 บ้านและครอบครัว","门","mén","ประตู","门"],
+    ["🏡 บ้านและครอบครัว","窗户","chuānghu","หน้าต่าง","窗户"],
+    ["🏡 บ้านและครอบครัว","冰箱","bīngxiāng","ตู้เย็น","冰箱"],
+    ["🗣️ ประโยคใช้บ่อย","你好！","nǐ hǎo","สวัสดี","你好"],
+    ["🗣️ ประโยคใช้บ่อย","您好！","nín hǎo","สวัสดี (สุภาพ)","您好"],
+    ["🗣️ ประโยคใช้บ่อย","早上好。","zǎoshang hǎo","สวัสดีตอนเช้า","早上好"],
+    ["🗣️ ประโยคใช้บ่อย","下午好。","xiàwǔ hǎo","สวัสดีตอนบ่าย","下午好"],
+    ["🗣️ ประโยคใช้บ่อย","晚上好。","wǎnshang hǎo","สวัสดีตอนเย็น","晚上好"],
+    ["🗣️ ประโยคใช้บ่อย","晚安。","wǎn'ān","ราตรีสวัสดิ์","晚安"],
+    ["🗣️ ประโยคใช้บ่อย","再见！","zàijiàn","ลาก่อน","再见"],
+    ["🗣️ ประโยคใช้บ่อย","谢谢。","xièxie","ขอบคุณ","谢谢"],
+    ["🗣️ ประโยคใช้บ่อย","不客气。","bú kèqi","ด้วยความยินดี","不客气"],
+    ["🗣️ ประโยคใช้บ่อย","对不起。","duìbuqǐ","ขอโทษ","对不起"],
+    ["🗣️ ประโยคใช้บ่อย","没关系。","méi guānxi","ไม่เป็นไร","没关系"],
+    ["🗣️ ประโยคใช้บ่อย","你好吗？","nǐ hǎo ma","คุณสบายดีไหม","你好吗"],
+    ["🗣️ ประโยคใช้บ่อย","我很好。","wǒ hěn hǎo","ฉันสบายดี","我很好"],
+    ["🗣️ ประโยคใช้บ่อย","你叫什么名字？","nǐ jiào shénme míngzi","คุณชื่ออะไร","你叫什么名字"],
+    ["🗣️ ประโยคใช้บ่อย","我叫……","wǒ jiào","ฉันชื่อ…","我叫"],
+    ["🗣️ ประโยคใช้บ่อย","很高兴认识你。","hěn gāoxìng rènshi nǐ","ยินดีที่ได้รู้จัก","很高兴认识你"],
+    ["🗣️ ประโยคใช้บ่อย","请问，洗手间在哪里？","qǐngwèn, xǐshǒujiān zài nǎlǐ","ขอถามหน่อย ห้องน้ำอยู่ที่ไหน","请问，洗手间在哪里"],
+    ["🗣️ ประโยคใช้บ่อย","这个多少钱？","zhège duōshao qián","อันนี้ราคาเท่าไร","这个多少钱"],
+    ["🗣️ ประโยคใช้บ่อย","请给我菜单。","qǐng gěi wǒ càidān","ขอเมนูหน่อย","请给我菜单"],
+    ["🗣️ ประโยคใช้บ่อย","我听不懂。","wǒ tīng bù dǒng","ฉันฟังไม่เข้าใจ","我听不懂"],
+    ["🗣️ ประโยคใช้บ่อย","请说慢一点。","qǐng shuō màn yìdiǎn","กรุณาพูดช้าลงหน่อย","请说慢一点"],
+    ["🗣️ ประโยคใช้บ่อย","请再说一遍。","qǐng zài shuō yí biàn","กรุณาพูดอีกครั้ง","请再说一遍"],
+    ["🗣️ ประโยคใช้บ่อย","我会说一点中文。","wǒ huì shuō yìdiǎn Zhōngwén","ฉันพูดภาษาจีนได้นิดหน่อย","我会说一点中文"],
+    ["🗣️ ประโยคใช้บ่อย","我迷路了。","wǒ mílù le","ฉันหลงทางแล้ว","我迷路了"],
+    ["🗣️ ประโยคใช้บ่อย","请帮帮我。","qǐng bāngbang wǒ","กรุณาช่วยฉันหน่อย","请帮帮我"],
+    ["🗣️ ประโยคใช้บ่อย","我想喝水。","wǒ xiǎng hē shuǐ","ฉันอยากดื่มน้ำ","我想喝水"],
+    ["🗣️ ประโยคใช้บ่อย","我不吃辣。","wǒ bù chī là","ฉันไม่กินเผ็ด","我不吃辣"],
+    ["🗣️ ประโยคใช้บ่อย","买单，谢谢。","mǎidān, xièxie","คิดเงินด้วย ขอบคุณ","买单，谢谢"],
+    ["🗣️ ประโยคใช้บ่อย","我需要帮助。","wǒ xūyào bāngzhù","ฉันต้องการความช่วยเหลือ","我需要帮助"],
+    ["🗣️ ประโยคใช้บ่อย","我想去机场。","wǒ xiǎng qù jīchǎng","ฉันอยากไปสนามบิน","我想去机场"],
+    ["🗣️ ประโยคใช้บ่อย","我是学生。","wǒ shì xuésheng","ฉันเป็นนักเรียน","我是学生"],
+    ["🗣️ ประโยคใช้บ่อย","我有一本书。","wǒ yǒu yì běn shū","ฉันมีหนังสือหนึ่งเล่ม","我有一本书"],
+    ["🗣️ ประโยคใช้บ่อย","这是我的书。","zhè shì wǒ de shū","นี่คือหนังสือของฉัน","这是我的书"]
+  ];
+
+  const phrases = rows.map(([category, zh, reading, th, speak]) => ({
+    category, zh, reading, th, speak
+  }));
+
+  // เพิ่มบทเรียนจากการผสมประโยคพื้นฐานที่มีรูปแบบถูกต้อง
+  const subjects = [
+    {zh:"我", py:"wǒ", th:"ฉัน"},
+    {zh:"你", py:"nǐ", th:"คุณ"},
+    {zh:"他", py:"tā", th:"เขา"},
+    {zh:"她", py:"tā", th:"เธอ"},
+    {zh:"我们", py:"wǒmen", th:"พวกเรา"},
+    {zh:"你们", py:"nǐmen", th:"พวกคุณ"}
+  ];
+
+  const patterns = [
+    {
+      verb:"喜欢", py:"xǐhuan", th:"ชอบ",
+      category:"ทั่วไป",
+      objects:[
+        ["苹果","píngguǒ","แอปเปิล"],["香蕉","xiāngjiāo","กล้วย"],["水果","shuǐguǒ","ผลไม้"],
+        ["米饭","mǐfàn","ข้าวสวย"],["面条","miàntiáo","บะหมี่"],["中文","Zhōngwén","ภาษาจีน"],
+        ["音乐","yīnyuè","ดนตรี"],["电影","diànyǐng","ภาพยนตร์"],["猫","māo","แมว"],
+        ["狗","gǒu","สุนัข"],["茶","chá","ชา"],["书","shū","หนังสือ"]
+      ]
+    },
+    {
+      verb:"想吃", py:"xiǎng chī", th:"อยากกิน",
+      category:"อาหาร",
+      objects:[
+        ["米饭","mǐfàn","ข้าวสวย"],["面条","miàntiáo","บะหมี่"],["鸡蛋","jīdàn","ไข่"],
+        ["苹果","píngguǒ","แอปเปิล"],["香蕉","xiāngjiāo","กล้วย"],["水果","shuǐguǒ","ผลไม้"],
+        ["包子","bāozi","ซาลาเปา"],["饺子","jiǎozi","เกี๊ยวจีน"],["蛋糕","dàngāo","เค้ก"],
+        ["巧克力","qiǎokèlì","ช็อกโกแลต"],["面包","miànbāo","ขนมปัง"],["鱼","yú","ปลา"]
+      ]
+    },
+    {
+      verb:"想喝", py:"xiǎng hē", th:"อยากดื่ม",
+      category:"เครื่องดื่ม",
+      objects:[
+        ["水","shuǐ","น้ำ"],["茶","chá","ชา"],["咖啡","kāfēi","กาแฟ"],
+        ["牛奶","niúnǎi","นม"],["果汁","guǒzhī","น้ำผลไม้"],["热水","rèshuǐ","น้ำอุ่น"],
+        ["豆浆","dòujiāng","นมถั่วเหลือง"],["可乐","kělè","โคล่า"],["汤","tāng","ซุป"],
+        ["绿茶","lǜchá","ชาเขียว"],["冰水","bīngshuǐ","น้ำเย็น"],["饮料","yǐnliào","เครื่องดื่ม"]
+      ]
+    },
+    {
+      verb:"想去", py:"xiǎng qù", th:"อยากไป",
+      category:"สถานที่",
+      objects:[
+        ["学校","xuéxiào","โรงเรียน"],["公园","gōngyuán","สวนสาธารณะ"],["商店","shāngdiàn","ร้านค้า"],
+        ["北京","Běijīng","ปักกิ่ง"],["上海","Shànghǎi","เซี่ยงไฮ้"],["机场","jīchǎng","สนามบิน"],
+        ["车站","chēzhàn","สถานี"],["医院","yīyuàn","โรงพยาบาล"],["图书馆","túshūguǎn","ห้องสมุด"],
+        ["动物园","dòngwùyuán","สวนสัตว์"],["家","jiā","บ้าน"],["餐厅","cāntīng","ร้านอาหาร"]
+      ]
+    },
+    {
+      verb:"想买", py:"xiǎng mǎi", th:"อยากซื้อ",
+      category:"ซื้อของ",
+      objects:[
+        ["书","shū","หนังสือ"],["衣服","yīfu","เสื้อผ้า"],["水果","shuǐguǒ","ผลไม้"],
+        ["苹果","píngguǒ","แอปเปิล"],["水","shuǐ","น้ำ"],["茶","chá","ชา"],
+        ["玩具","wánjù","ของเล่น"],["礼物","lǐwù","ของขวัญ"],["面包","miànbāo","ขนมปัง"],
+        ["票","piào","ตั๋ว"],["铅笔","qiānbǐ","ดินสอ"],["蛋糕","dàngāo","เค้ก"]
+      ]
+    },
+    {
+      verb:"学习", py:"xuéxí", th:"เรียน",
+      category:"การเรียน",
+      objects:[
+        ["中文","Zhōngwén","ภาษาจีน"],["英语","Yīngyǔ","ภาษาอังกฤษ"],["汉字","Hànzì","ตัวอักษรจีน"],
+        ["拼音","pīnyīn","พินอิน"],["数学","shùxué","คณิตศาสตร์"],["音乐","yīnyuè","ดนตรี"],
+        ["写字","xiězì","เขียนตัวอักษร"],["画画","huàhuà","วาดรูป"],["唱歌","chànggē","ร้องเพลง"],
+        ["做饭","zuòfàn","ทำอาหาร"],["历史","lìshǐ","ประวัติศาสตร์"],["科学","kēxué","วิทยาศาสตร์"]
+      ]
+    },
+    {
+      verb:"看", py:"kàn", th:"ดู",
+      category:"กิจกรรม",
+      objects:[
+        ["书","shū","หนังสือ"],["电影","diànyǐng","ภาพยนตร์"],["电视","diànshì","โทรทัศน์"],
+        ["地图","dìtú","แผนที่"],["菜单","càidān","เมนู"],["照片","zhàopiàn","รูปถ่าย"],
+        ["汉字","Hànzì","ตัวอักษรจีน"],["动物","dòngwù","สัตว์"],["比赛","bǐsài","การแข่งขัน"],
+        ["风景","fēngjǐng","วิว"],["新闻","xīnwén","ข่าว"],["书本","shūběn","หนังสือ"]
+      ]
+    },
+    {
+      verb:"听", py:"tīng", th:"ฟัง",
+      category:"กิจกรรม",
+      objects:[
+        ["音乐","yīnyuè","ดนตรี"],["中文","Zhōngwén","ภาษาจีน"],["老师","lǎoshī","คุณครู"],
+        ["广播","guǎngbō","วิทยุ"],["故事","gùshi","นิทาน"],["歌曲","gēqǔ","เพลง"],
+        ["声音","shēngyīn","เสียง"],["课","kè","บทเรียน"],["朋友说话","péngyou shuōhuà","เพื่อนพูด"],
+        ["中文课","Zhōngwén kè","ชั้นเรียนภาษาจีน"],["鸟叫","niǎojiào","เสียงนกร้อง"],["雨声","yǔshēng","เสียงฝน"]
+      ]
+    }
+  ];
+
+  const seen = new Set(phrases.map(item => `${item.category}|${item.speak}`));
+
+  for (const pattern of patterns) {
+    for (const subject of subjects) {
+      for (const [objectZh, objectPy, objectTh] of pattern.objects) {
+        if (phrases.length >= 500) break;
+        const speak = `${subject.zh}${pattern.verb}${objectZh}`;
+        const key = `🗣️ ${pattern.category}|${speak}`;
+        if (seen.has(key)) continue;
+        seen.add(key);
+
+        phrases.push({
+          category:"🗣️ ประโยคใช้บ่อย",
+          zh:speak,
+          reading:`${subject.py} ${pattern.py} ${objectPy}`,
+          th:`${subject.th}${pattern.th}${objectTh}`,
+          speak
+        });
+      }
+      if (phrases.length >= 500) break;
+    }
+    if (phrases.length >= 500) break;
+  }
+
+  const categoryColorsDynamic = {
+    ...categoryColors,
+    "🗣️ ประโยคใช้บ่อย":"#16a085"
+  };
+
+  const list = document.querySelector("#phraseList");
+  const searchInput = document.querySelector("#search");
+  const count = document.querySelector("#resultCount");
+  const favButton = document.querySelector("#favoritesOnly");
+  const tabsContainer = document.querySelector("#categoryTabs");
+
+  let activeCategory = "📚 พื้นฐานจีน";
+  let showFavorites = false;
+  let saved = new Set();
+
+  try {
+    const stored = JSON.parse(localStorage.getItem("chinaTripFavorites") || "[]");
+    if (Array.isArray(stored)) saved = new Set(stored);
+  } catch {
+    saved = new Set();
+  }
+
+  const uniqueCategories = [
+    "ทั้งหมด",
+    "📚 พื้นฐานจีน",
+    ...new Set(phrases.map(item => item.category).filter(category => category !== "📚 พื้นฐานจีน"))
+  ];
+
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+    })[character]);
+  }
+
+  function renderTabs() {
+    tabsContainer.innerHTML = uniqueCategories.map(category => {
+      const active = activeCategory === category;
+      const color = categoryColorsDynamic[category] || "#4da6ff";
+      return `<button class="tab-btn ${active ? "active" : ""}"
+        style="background:${color};opacity:${active ? "1" : ".85"}"
+        data-cat="${escapeHtml(category)}" aria-pressed="${active}">
+        ${escapeHtml(category)}
+      </button>`;
+    }).join("");
+  }
+
+  function render() {
+    const query = searchInput.value.trim().toLowerCase();
+    const results = phrases.filter(item => {
+      const text = `${item.zh} ${item.reading} ${item.th} ${item.category}`.toLowerCase();
+      return text.includes(query) &&
+        (activeCategory === "ทั้งหมด" || item.category === activeCategory) &&
+        (!showFavorites || saved.has(item.zh));
+    });
+
+    count.textContent = `พบ ${results.length} รายการ • คลังทั้งหมด ${phrases.length} บทเรียน`;
+
+    list.innerHTML = results.length ? results.map(item => {
+      const color = categoryColorsDynamic[item.category] || "#4da6ff";
+      return `<article class="card">
+        <div class="card-top">
+          <span class="category-tag" style="background:${color}">${escapeHtml(item.category)}</span>
+          <button class="favorite" data-fav="${escapeHtml(item.zh)}" aria-label="สลับรายการโปรด">
+            ${saved.has(item.zh) ? "💛" : "🤍"}
+          </button>
+        </div>
+        <div class="chinese">${escapeHtml(item.zh)}</div>
+        <div class="reading">🔤 ${escapeHtml(item.reading)}</div>
+        <div class="translation">💡 ${escapeHtml(item.th)}</div>
+        <div class="btn-group">
+          <button class="speak" data-speak="${escapeHtml(item.speak)}">🔊 ฟังเสียง</button>
+          <button class="mic-btn" data-mic="${escapeHtml(item.speak)}">🎤 ฝึกพูด</button>
+        </div>
+        <div class="score-box" aria-live="polite"></div>
+      </article>`;
+    }).join("") : `<div class="empty">ไม่พบรายการ ลองค้นหาคำอื่นดูนะ 🐾</div>`;
+  }
+
+  function chineseVoice() {
+    const voices = speechSynthesis.getVoices();
+    return voices.find(voice => /^zh[-_]CN/i.test(voice.lang)) ||
+      voices.find(voice => /^zh/i.test(voice.lang)) || null;
+  }
+
+  function speak(text) {
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      alert("เบราว์เซอร์นี้ไม่รองรับการอ่านออกเสียง");
+      return;
+    }
+
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    const voice = chineseVoice();
+    utterance.lang = voice ? voice.lang : "zh-CN";
+    if (voice) utterance.voice = voice;
+    utterance.rate = 0.78;
+    utterance.pitch = 1;
+    utterance.onerror = event => console.warn("อ่านเสียงไม่สำเร็จ:", event.error);
+    speechSynthesis.speak(utterance);
+  }
+
+  if ("speechSynthesis" in window) {
+    speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
+  }
+
+  function playClapSound() {
+    try {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      const context = new AudioContextClass();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = "triangle";
+      oscillator.frequency.setValueAtTime(500, context.currentTime);
+      oscillator.frequency.exponentialRampToValueAtTime(180, context.currentTime + .2);
+      gain.gain.setValueAtTime(.18, context.currentTime);
+      gain.gain.exponentialRampToValueAtTime(.01, context.currentTime + .2);
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + .2);
+      oscillator.onended = () => context.close();
+    } catch (error) {
+      console.warn("เล่นเสียงเอฟเฟกต์ไม่ได้", error);
+    }
+  }
+
+  list.addEventListener("click", event => {
+    const speakButton = event.target.closest("[data-speak]");
+    const micButton = event.target.closest("[data-mic]");
+    const favoriteButton = event.target.closest("[data-fav]");
+
+    if (speakButton) {
+      speak(speakButton.dataset.speak);
+      return;
+    }
+
+    if (favoriteButton) {
+      const key = favoriteButton.dataset.fav;
+      saved.has(key) ? saved.delete(key) : saved.add(key);
+      localStorage.setItem("chinaTripFavorites", JSON.stringify([...saved]));
+      render();
+      return;
+    }
+
+    if (micButton) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("เบราว์เซอร์นี้ไม่รองรับการฝึกพูด แนะนำให้ใช้ Chrome");
+        return;
+      }
+
+      const card = micButton.closest(".card");
+      const scoreBox = card.querySelector(".score-box");
+      const target = micButton.dataset.mic;
+      const recognition = new SpeechRecognition();
+      recognition.lang = "zh-CN";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+
+      micButton.classList.add("recording");
+      micButton.textContent = "🎙️ กำลังฟัง...";
+      scoreBox.className = "score-box show";
+      scoreBox.textContent = "กำลังฟังเสียง ลองพูดตามประโยคภาษาจีน";
+
+      recognition.onresult = resultEvent => {
+        const heard = resultEvent.results[0][0].transcript.trim();
+        const normalize = value => String(value).replace(/[，。！？、,.!?;；:：\s]/g, "");
+        const matched = normalize(heard) === normalize(target);
+
+        scoreBox.textContent = matched
+          ? `🗣️ ได้ยินว่า “${heard}” ตรงกับประโยคตัวอย่าง เยี่ยมมาก! 🎉`
+          : `🗣️ ได้ยินว่า “${heard}” ลองฟังตัวอย่างแล้วพูดอีกครั้งนะ`;
+
+        if (matched) {
+          playClapSound();
+          if (typeof confetti === "function") {
+            confetti({particleCount:60, spread:65, origin:{y:.6}});
+          }
+        }
+      };
+
+      recognition.onerror = errorEvent => {
+        scoreBox.textContent = errorEvent.error === "not-allowed"
+          ? "❌ กรุณาอนุญาตให้ใช้ไมโครโฟนก่อน"
+          : "❌ รับเสียงไม่สำเร็จ ตรวจไมโครโฟนแล้วลองใหม่";
+      };
+
+      recognition.onend = () => {
+        micButton.classList.remove("recording");
+        micButton.textContent = "🎤 ฝึกพูด";
+      };
+
+      try {
+        recognition.start();
+      } catch (error) {
+        micButton.classList.remove("recording");
+        micButton.textContent = "🎤 ฝึกพูด";
+        scoreBox.textContent = "เริ่มฟังเสียงไม่ได้ กรุณาลองใหม่";
+      }
+    }
+  });
+
+  tabsContainer.addEventListener("click", event => {
+    const button = event.target.closest("[data-cat]");
+    if (!button) return;
+    activeCategory = button.dataset.cat;
+    renderTabs();
+    render();
+  });
+
+  searchInput.addEventListener("input", render);
+
+  favButton.addEventListener("click", () => {
+    showFavorites = !showFavorites;
+    favButton.textContent = showFavorites ? "💛 ดูทั้งหมด" : "♡ บทเรียนโปรด";
+    render();
+  });
+
+  let installPrompt;
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    document.querySelector("#installBtn").hidden = false;
+  });
+
+  document.querySelector("#installBtn").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    installPrompt = null;
+    document.querySelector("#installBtn").hidden = true;
+  });
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(error =>
+        console.warn("ลงทะเบียน Service Worker ไม่สำเร็จ:", error)
+      );
+    });
+  }
+
+  console.info(`โหลดบทเรียนแล้ว ${phrases.length} รายการ`);
+  renderTabs();
+  render();
+</script>
+</body>
+</html>
